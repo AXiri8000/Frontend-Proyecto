@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+    <title>🚚 Camiones - Admin</title>
+</head>
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <div class="sidebar" id="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+<a href="../admin/alertas.html">🚨 Alertas</a>
+            <a href="../admin/asignacion_inventario.html">🔗 Asignacion de Inventario</a>
+            <a href="../admin/camiones.html" class="active">🚛 Camiones</a>
+            <a href="../admin/clientes.html">👥 Clientes</a>
+            <a href="../admin/combustibles.html">⛽ Combustible</a>
+            <a href="../admin/dashboard.html">📊 Dashboard</a>
+            <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../admin/inventario.html">📦 Inventario</a>
+            <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../admin/permisos.html">🔑 Permisos</a>
+            <a href="../admin/reportes.html">📈 Reportes</a>
+            <a href="../admin/roles.html">🔑 Roles</a>
+            <a href="../admin/rutas.html">🛣️ Rutas</a>
+            <a href="../admin/servicios.html">🚚 Servicios</a>
+            <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+            <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+        <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+    </div>
+
+    <div id="overlay"></div>
+
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo">
+        <h1 class="titulo-perfil">Gestión de Camiones</h1>
+    </header>
+
+    <div class="container container-spaced">
+        <div class="card card-center">
+            <h2>🔍 Filtros</h2>
+            <div class="filters horizontal-filters">
+                <div class="filter-item">
+                    <label>Estado Operativo:</label>
+                    <select id="filterEstado">
+                        <option value="">Seleccione...</option>
+                        <option value="Disponible">✅ Disponible</option>
+                        <option value="En Servicio">🚚 En Servicio</option>
+                        <option value="Mantenimiento">🛠️ Mantenimiento</option>
+                        <option value="Reparación">🔧 Reparación</option>
+                        <option value="Fuera de Servicio">⛔ Fuera de Servicio</option>
+                        <option value="Retirado">📦 Retirado</option>
+                    </select>
+                </div>
+
+                <div class="filter-item">
+                    <label>Activo:</label>
+                    <select id="filterActivo">
+                        <option value="">📋 Todos</option>
+                        <option value="true">✅ Sí</option>
+                        <option value="false">❌ No</option>
+                    </select>
+                </div>
+
+                <button id="btnFiltrar" class="btn btn-secondary">🔍 Filtrar</button>
+                <button id="btnNuevoCamion" class="btn btn-primary">➕ Nuevo Camión</button>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="card card-h2">
+            <h2>📋 Lista de Camiones</h2>
+
+            <table class="tabla">
+                <thead>
+                     <tr>
+                        <th>ID</th>
+                        <th>Placa</th>
+                        <th>Modelo</th>
+                        <th>Año</th>
+                        <th>Capacidad (ton)</th>
+                        <th>Estado</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCamiones">
+                    <!-- Se llena dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODALES -->
+    <!-- Nuevo Camión -->
+    <div id="modalNuevoCamion" class="modal-overlay">
+        <div class="modal">
+            <h2>➕ Nuevo Camión</h2>
+            <form id="formNuevoCamion" class="modal-form">
+                <div class="form-group">
+                    <label>ID Camión *</label>
+                    <input type="text" id="nuevo_id_camion" maxlength="8" required />
+                </div>
+                <div class="form-group">
+                    <label>Placa *</label>
+                    <input type="text" id="nuevo_placa" required />
+                </div>
+                <div class="form-group">
+                    <label>Modelo *</label>
+                    <input type="text" id="nuevo_modelo" required />
+                </div>
+                <div class="form-group">
+                    <label>Año de Fabricación *</label>
+                    <input type="number" id="nuevo_anio" required />
+                </div>
+                <div class="form-group">
+                    <label>Capacidad (ton) *</label>
+                    <input type="number" id="nuevo_capacidad" step="0.01" required />
+                </div>
+                <div class="form-group">
+                    <label>Número de Motor</label>
+                    <input type="text" id="nuevo_motor" />
+                </div>
+                <div class="form-group">
+                    <label>Número de Chasis</label>
+                    <input type="text" id="nuevo_chasis" />
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalNuevoCamion')">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Editar Camión -->
+    <div id="modalEditarCamion" class="modal-overlay">
+        <div class="modal">
+            <h2>✏️ Editar Camión</h2>
+            <form id="formEditarCamion" class="modal-form">
+                <input type="hidden" id="editar_id_camion" />
+                <div class="form-group">
+                    <label>Modelo *</label>
+                    <input type="text" id="editar_modelo" required />
+                </div>
+                <div class="form-group">
+                    <label>Capacidad (ton) *</label>
+                    <input type="number" id="editar_capacidad" step="0.01" required />
+                </div>
+                <div class="form-group">
+                    <label>Kilometraje Actual *</label>
+                    <input type="number" id="editar_kilometraje" required />
+                </div>
+                <div class="form-group">
+                    <label>Estado Operativo *</label>
+                    <select id="editar_estado" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Disponible">✅ Disponible</option>
+                        <option value="En Servicio">🚚 En Servicio</option>
+                        <option value="Mantenimiento">🛠️ Mantenimiento</option>
+                        <option value="Reparación">🔧 Reparación</option>
+                        <option value="Fuera de Servicio">⛔ Fuera de Servicio</option>
+                        <option value="Retirado">📦 Retirado</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Actualizar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalEditarCamion')">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Retirar Camión -->
+    <div id="modalRetirarCamion" class="modal-overlay">
+        <div class="modal">
+            <h2>🛑 Retirar Camión</h2>
+            <form id="formRetirarCamion" class="modal-form">
+                <input type="hidden" id="retirar_id_camion" />
+                <div class="form-group">
+                    <label>Motivo del Retiro</label>
+                    <textarea id="retirar_motivo" maxlength="200"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Retirar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalRetirarCamion')">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/admin/camiones.controller.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+
+    <script>
+        document.getElementById("btnNuevoCamion").onclick = () => abrirModal("modalNuevoCamion");
+        function abrirModal(id) { document.getElementById(id).classList.add("active"); }
+        function cerrarModal(id) { document.getElementById(id).classList.remove("active"); }
+    </script>
+
+</body>
+</html>

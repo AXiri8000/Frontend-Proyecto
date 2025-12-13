@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🔑 Gestión de Roles - Admin</title>
+
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <button id="menuToggle" class="menu-toggle">☰</button>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <h2 class="titulo-menu">Menú</h2>
+    <nav>
+      <a href="../admin/alertas.html">🚨 Alertas</a>
+      <a href="../admin/asignacion_inventario.html">🔗 Asignación de Inventario</a>
+      <a href="../admin/camiones.html">🚛 Camiones</a>
+      <a href="../admin/clientes.html">👥 Clientes</a>
+      <a href="../admin/combustibles.html">⛽ Combustible</a>
+      <a href="../admin/dashboard.html">📊 Dashboard</a>
+      <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+      <a href="../admin/inventario.html">📦 Inventario</a>
+      <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+      <a href="../admin/permisos.html">🔑 Permisos</a>
+      <a href="../admin/reportes.html">📈 Reportes</a>
+      <a href="../admin/roles.html" class="active">🔑 Roles</a>
+      <a href="../admin/rutas.html">🛣️ Rutas</a>
+      <a href="../admin/servicios.html">🚚 Servicios</a>
+      <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+
+      <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="../../assets/images/logo-1.png" class="logo" />
+    <h1 class="titulo-perfil">Gestión de Roles</h1>
+  </header>
+
+  <!-- CONTENIDO -->
+  <div class="container container-spaced">
+
+    <!-- FILTROS -->
+    <div class="card card-center">
+      <h2>🔍 Filtros de Roles</h2>
+
+      <div class="filters horizontal-filters">
+
+        <div class="filter-item">
+          <label>Nombre del Rol</label>
+          <select id="n_id_rol" required>
+            <option value="">Seleccione...</option>
+            <option value="1">👑 Administrador</option>
+            <option value="2">🚚 Chofer</option>
+            <option value="3">🛠️ Técnico</option>
+            <option value="4">📦 Despachador</option>
+            <option value="5">🧑‍💻 Cliente</option>
+          </select>
+
+          <label>Descripción</label>
+          <input type="text" id="f_descripcion" placeholder="Descripción">
+        </div>
+
+        <div class="filter-item">
+          <label>Estado</label>
+          <select id="f_activo">
+            <option value="">📋 Todos</option>
+            <option value="1">✅ Activo</option>
+            <option value="0">⛔ Inactivo</option>
+        </select>
+        </div>
+
+        <div class="filter-buttons">
+          <button class="btn" onclick="filtrarRoles()">🔍 Filtrar</button>
+          <button class="btn" onclick="abrirModal('modalNuevoRol')">➕ Nuevo Rol</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+      <h2>📄 Lista de Roles</h2>
+
+      <div class="table-container">
+        <table class="tabla" id="tblRoles">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre del Rol</th>
+              <th>Descripción</th>
+              <th>Activo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL NUEVO ROL -->
+  <div id="modalNuevoRol" class="modal-overlay">
+    <div class="modal">
+
+      <h2>➕ Crear Rol</h2>
+
+      <form id="formNuevoRol" class="modal-form">
+
+        <div class="form-group">
+          <label>Nombre del Rol *</label>
+          <select id="n_id_rol" required>
+            <option value="">Seleccione...</option>
+            <option value="1">👑 Administrador</option>
+            <option value="2">🚚 Chofer</option>
+            <option value="3">🛠️ Técnico</option>
+            <option value="4">📦 Despachador</option>
+            <option value="5">🧑‍💻 Cliente</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="n_descripcion" rows="3"></textarea>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="submit" class="btn">💾 Guardar</button>
+          <button type="button" class="btn btn-cancel" onclick="cerrarModal('modalNuevoRol')">❌ Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR ROL -->
+  <div id="modalEditarRol" class="modal-overlay">
+    <div class="modal">
+
+      <h2>✏️ Editar Rol</h2>
+
+      <form id="formEditarRol" class="modal-form">
+
+        <input type="hidden" id="e_id_rol">
+
+        <div class="form-group">
+          <label>Nombre del Rol *</label>
+          <select id="e_id_rol" required>
+            <option value="">Seleccione...</option>
+            <option value="1">👑 Administrador</option>
+            <option value="2">🚚 Chofer</option>
+            <option value="3">🛠️ Técnico</option>
+            <option value="4">📦 Despachador</option>
+            <option value="5">🧑‍💻 Cliente</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="e_descripcion" rows="3"></textarea>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="submit" class="btn">💾 Guardar</button>
+          <button type="button" class="btn btn-cancel" onclick="cerrarModal('modalEditarRol')">❌ Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DESACTIVAR ROL -->
+  <div id="modalDesactivarRol" class="modal-overlay">
+    <div class="modal modal-small">
+
+      <h2>🚫 Desactivar Rol</h2>
+
+      <input type="hidden" id="d_id_rol">
+
+      <p>¿Está seguro que desea desactivar este rol?</p>
+
+      <div class="modal-buttons">
+        <button class="btn btn-danger" id="btnConfirmarDesactivarRol">🚫 Desactivar</button>
+        <button class="btn btn-cancel" onclick="cerrarModal('modalDesactivarRol')">❌ Cancelar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL ASIGNAR PERMISO -->
+    <div id="modalAsignarPermiso" class="modal-overlay">
+        <div class="modal">
+
+            <h2>➕ Asignar Permiso a Rol</h2>
+
+            <form id="formAsignarPermiso" class="modal-form">
+
+            <input type="hidden" id="ap_id_rol">
+
+            <div class="form-group">
+                <label>Permiso *</label>
+                <select id="ap_id_permiso" required>
+                <option value="">Seleccione un permiso</option>
+                <!-- Opciones serán cargadas dinámicamente desde el backend -->
+                </select>
+            </div>
+
+            <div class="modal-buttons">
+                <button type="submit" class="btn">💾 Asignar</button>
+                <button type="button" class="btn btn-cancel" onclick="cerrarModal('modalAsignarPermiso')">❌ Cancelar</button>
+            </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ELIMINAR PERMISO -->
+    <div id="modalEliminarPermiso" class="modal-overlay">
+        <div class="modal modal-small">
+
+            <h2>❌ Eliminar Permiso de Rol</h2>
+
+            <input type="hidden" id="ep_id_rol">
+            <input type="hidden" id="ep_id_permiso">
+
+            <p>¿Está seguro que desea eliminar este permiso del rol?</p>
+
+            <div class="modal-buttons">
+            <button class="btn btn-danger" id="btnConfirmarEliminarPermiso">❌ Eliminar</button>
+            <button class="btn btn-cancel" onclick="cerrarModal('modalEliminarPermiso')">Cancelar</button>
+            </div>
+
+        </div>
+    </div>
+
+
+  <!-- SCRIPTS -->
+  <script src="../../js/script.js"></script>
+  <script src="../../js/utils/auth.js"></script>
+  <script type="module" src="../../js/admin/roles.controller.js"></script>
+
+  <script>
+    function abrirModal(id) {
+      document.getElementById(id)?.classList.add('active');
+    }
+    function cerrarModal(id) {
+      document.getElementById(id)?.classList.remove('active');
+    }
+    window.abrirModal = abrirModal;
+    window.cerrarModal = cerrarModal;
+  </script>
+
+</body>
+</html>

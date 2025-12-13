@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🚨 Alertas - Técnico</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../tecnico/tecnico.html">👤 Perfil</a>
+            <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
+            <a href="../tecnico/dashboard.html">📊 Dashboard</a>
+            <a href="../tecnico/inventario.html">📦 Inventario</a>
+            <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../tecnico/reportes.html">📄 Reportes</a>
+
+            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo" />
+        <h1 class="titulo-perfil">Alertas</h1>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container container-spaced">
+
+        <!-- FILTROS -->
+        <section class="card card-center card-filtro">
+          <h2>🔍 Filtrar Alertas</h2>
+          <div class="filtros">
+            <input id="filtroCamionAl" placeholder="ID Camión" class="input"/>
+            <select id="filtroTipoAl" class="input">
+              <option value="">Seleccione...</option>
+              <option value="RTV">🛡️ Vencimiento de RTV</option>
+              <option value="Mantenimiento">🛠️ Mantenimiento Programado</option>
+              <option value="Seguro">🔒 Vencimiento Seguro</option>
+              <option value="Otro">❗ Otro</option>
+            </select>
+            <button id="btnFiltrarAl" class="btn btn-primary">🔎 Filtrar</button>
+          </div>
+        </section>
+
+        <!-- TABLA DE ALERTAS -->
+        <section class="card">
+          <h2>📋 Lista de Alertas</h2>
+          <div class="table-container">
+            <table class="tabla" id="tablaAlertas">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Camión</th>
+                  <th>Tipo</th>
+                  <th>Prioridad</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETALLE ALERTA -->
+    <div id="modalAlerta" class="modal-overlay">
+      <div class="modal">
+        <h2>📄 Detalles de la Alerta</h2>
+        <div class="modal-form">
+          <div class="form-group">
+            <label>ID Alerta:</label>
+            <p id="modalId">—</p>
+          </div>
+          <div class="form-group">
+            <label>Camión:</label>
+            <p id="modalCamion">—</p>
+          </div>
+          <div class="form-group">
+            <label>Tipo:</label>
+            <p id="modalTipo">—</p>
+          </div>
+          <div class="form-group">
+            <label>Prioridad:</label>
+            <p id="modalPrioridad">—</p>
+          </div>
+          <div class="form-buttons">
+            <button class="btn btn-primary" onclick="cerrarModal('modalAlerta')">🔒 Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/tecnico/alertas.controller.js"></script>
+
+    <script>
+      function abrirModal(id){ document.getElementById(id).classList.add('active'); }
+      function cerrarModal(id){ document.getElementById(id).classList.remove('active'); }
+    </script>
+
+</body>
+</html>

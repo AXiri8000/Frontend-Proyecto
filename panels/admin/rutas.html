@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🛣️ Gestión de Rutas - Admin</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <button id="menuToggle" class="menu-toggle">☰</button>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <h2 class="titulo-menu">Menú</h2>
+    <nav>
+      <a href="../admin/alertas.html">🚨 Alertas</a>
+      <a href="../admin/asignacion_inventario.html">🔗 Asignación Inventario</a>
+      <a href="../admin/camiones.html">🚛 Camiones</a>
+      <a href="../admin/clientes.html">👥 Clientes</a>
+      <a href="../admin/combustibles.html">⛽ Combustible</a>
+      <a href="../admin/dashboard.html">📊 Dashboard</a>
+      <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+      <a href="../admin/inventario.html">📦 Inventario</a>
+      <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+      <a href="../admin/permisos.html">🔑 Permisos</a>
+      <a href="../admin/reportes.html">📈 Reportes</a>
+      <a href="../admin/roles.html">🔑 Roles</a>
+      <a href="../admin/rutas.html" class="active">🛣️ Rutas</a>
+      <a href="../admin/servicios.html">🚚 Servicios</a>
+      <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+      <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+      <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="../../assets/images/logo-1.png" class="logo" />
+    <h1 class="titulo-perfil">Gestión de Rutas</h1>
+  </header>
+
+  <!-- CONTENIDO -->
+  <div class="container container-spaced">
+
+    <!-- FILTROS -->
+    <div class="card card-center">
+      <h2>🔍 Filtros</h2>
+
+      <div class="filters-grid">
+
+        <!-- FILA 1 -->
+        <div class="filter-row">
+          <label>ID Servicio</label>
+          <input type="number" id="f_id_servicio" placeholder="ID del servicio">
+
+          <label>Tipo de servicio</label>
+          <select id="f_tipo_servicio">
+              <option value="">Seleccione...</option>
+              <option value="Preventivo">🛡️ Preventivo</option>
+              <option value="Correctivo">🛠️ Correctivo</option>
+              <option value="Revisión">🔎 Revisión General</option>
+              <option value="Lubricación">🛢️ Lubricación</option>
+              <option value="Llantas">🚗 Cambio de Llantas</option>
+              <option value="RTV">📋 Revisión Técnica Vehicular</option>
+              <option value="Frenos">🛑 Frenos</option>
+              <option value="Sistema Eléctrico">⚡ Sistema Eléctrico</option>
+          </select>
+        </div>
+
+        <!-- FILA 2 -->
+        <div class="filter-row">
+          <label>Distancia mín (km)</label>
+          <input type="number" id="f_distancia_min" step="0.01">
+
+          <label>Distancia máx (km)</label>
+          <input type="number" id="f_distancia_max" step="0.01">
+        </div>
+
+        <!-- FILA 3 -->
+        <div class="filter-row">
+          <label>Fecha inicio</label>
+          <input type="date" id="f_fecha_inicio">
+
+          <label>Fecha fin</label>
+          <input type="date" id="f_fecha_fin">
+        </div>
+
+        <div class="filter-buttons">
+          <button class="btn" onclick="filtrarRutas()">🔍 Filtrar</button>
+          <button class="btn" onclick="abrirModal('modalNuevaRuta')">➕ Nueva</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+      <h2>📄 Lista de Rutas</h2>
+      <div class="table-container">
+
+        <table class="tabla" id="tblRutas">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ID Servicio</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Distancia (km)</th>
+              <th>Tiempo Est. (min)</th>
+              <th>Tiempo Real (min)</th>
+              <th>Costo Combustible</th>
+              <th>Observaciones</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL NUEVA RUTA -->
+  <div id="modalNuevaRuta" class="modal-overlay">
+    <div class="modal">
+
+      <h2>➕ Crear Ruta</h2>
+
+      <form id="formNuevaRuta" class="modal-form">
+
+        <div class="form-group">
+          <label>ID Servicio *</label>
+          <input type="number" id="n_id_servicio" required>
+        </div>
+
+        <div class="form-group">
+          <label>Origen - Latitud</label>
+          <input type="number" step="0.00000001" id="n_origen_latitud">
+        </div>
+
+        <div class="form-group">
+          <label>Origen - Longitud</label>
+          <input type="number" step="0.00000001" id="n_origen_longitud">
+        </div>
+
+        <div class="form-group">
+          <label>Destino - Latitud</label>
+          <input type="number" step="0.00000001" id="n_destino_latitud">
+        </div>
+
+        <div class="form-group">
+          <label>Destino - Longitud</label>
+          <input type="number" step="0.00000001" id="n_destino_longitud">
+        </div>
+
+        <div class="form-group">
+          <label>Distancia (km)</label>
+          <input type="number" step="0.01" id="n_distancia_km">
+        </div>
+
+        <div class="form-group">
+          <label>Tiempo Estimado (min)</label>
+          <input type="number" id="n_tiempo_estimado_minutos">
+        </div>
+
+        <div class="form-group">
+          <label>Tiempo Real (min)</label>
+          <input type="number" id="n_tiempo_real_minutos">
+        </div>
+
+        <div class="form-group">
+          <label>Costo Combustible Estimado</label>
+          <input type="number" step="0.01" id="n_costo_combustible_estimado">
+        </div>
+
+        <div class="form-group">
+          <label>Observaciones</label>
+          <textarea id="n_observaciones"></textarea>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="submit" class="btn">💾 Guardar</button>
+          <button type="button" class="btn btn-cancel" onclick="cerrarModal('modalNuevaRuta')">❌ Cancelar</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="../../js/script.js"></script>
+  <script src="../../js/utils/auth.js"></script>
+  <script type="module" src="../../js/admin/rutas.controller.js"></script>
+
+  <script>
+    function abrirModal(id) { document.getElementById(id)?.classList.add('active'); }
+    function cerrarModal(id) { document.getElementById(id)?.classList.remove('active'); }
+    window.abrirModal = abrirModal;
+    window.cerrarModal = cerrarModal;
+  </script>
+
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>👤 Perfil - Cliente</title>
+
+    <link rel="stylesheet" href="../../css/styles.css" />
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../cliente/cliente.html" class="active">👤 Perfil</a>
+            <a href="../cliente/dashboard.html">📊 Dashboard</a>
+            <a href="../cliente/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../cliente/historial.html">📚 Historial</a>
+            <a href="../cliente/reportes.html">📄 Reportes</a>
+            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
+
+            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo"/>
+        <h1 class="titulo-perfil">Perfil</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container">
+
+        <!-- CARD Igual que técnico -->
+        <section class="card perfil-card">
+            <h2>👤 Información Personal</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <label class="info-label">ID del Cliente:</label>
+                    <p class="info-value" id="clienteId">—</p>
+                </div>
+
+                <div class="info-item">
+                    <label class="info-label">Nombre completo:</label>
+                    <p class="info-value" id="nombreCliente">—</p>
+                </div>
+
+                <div class="info-item">
+                    <label class="info-label">Correo electrónico:</label>
+                    <p class="info-value" id="correoCliente">—</p>
+                </div>
+
+                <div class="info-item">
+                    <label class="info-label">Teléfono:</label>
+                    <p class="info-value" id="telefonoCliente">—</p>
+                </div>
+
+                <div class="info-item info-full">
+                    <label class="info-label">Dirección:</label>
+                    <p class="info-value" id="direccionCliente">—</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BOTONES ACCIONES --> 
+        <section class="acciones-perfil">
+            <button class="btn btn-primary" id="btnEditar">✏️ Editar Perfil</button>
+            <button class="btn btn-danger" id="btnEliminar">🗑️ Eliminar Cuenta</button>
+        </section>
+
+    </main>
+
+    <!-- ======================
+        MODAL EDITAR PERFIL
+    ======================= -->
+    <div id="modalEditar" class="modal-overlay">
+        <div class="modal">
+            <h2>Editar Perfil</h2>
+
+            <form id="formEditarCliente" class="modal-form">
+
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="edit_nombre" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="text" id="edit_telefono" required />
+                </div>
+
+                <div class="form-group form-full">
+                    <label>Dirección</label>
+                    <textarea id="edit_direccion" required></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalEditar')">❌ Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================
+        MODAL ELIMINAR CUENTA
+    ======================= -->
+    <div id="modalEliminar" class="modal-overlay">
+        <div class="modal">
+            <h2>¿Eliminar Cuenta?</h2>
+            <p>Esta acción es irreversible. ¿Desea continuar?</p>
+
+            <div class="form-buttons">
+                <button class="btn-danger" onclick="confirmarEliminarCliente()">🗑️ Eliminar</button>
+                <button class="btn-secondary" onclick="cerrarModal('modalEliminar')">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS ORIGINALES -->
+    <script src="../../js/utils/http.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+
+    <script src="../../js/cliente/cliente.service.js"></script>
+    <script src="../../js/cliente/cliente.validator.js"></script>
+    <script src="../../js/cliente/cliente.ui.js"></script>
+    <script src="../../js/cliente/cliente.controller.js"></script>
+
+    <!-- LÓGICA GENERAL -->
+    <script>
+        // Sidebar toggle
+        const toggle = document.getElementById("menuToggle");
+        const sidebar = document.getElementById("sidebar");
+
+        toggle.addEventListener("click", () => {
+            sidebar.classList.toggle("sidebar-open");
+        });
+
+        // Logout
+        document.getElementById("logoutSidebar").addEventListener("click", () => {
+            sessionStorage.clear();
+            window.location.href = "../../index.html";
+        });
+
+        // Modales
+        function abrirModal(id) {
+            document.getElementById(id).classList.add("active");
+        }
+        function cerrarModal(id) {
+            document.getElementById(id).classList.remove("active");
+        }
+
+        document.getElementById("btnEditar").onclick = () => abrirModal("modalEditar");
+        document.getElementById("btnEliminar").onclick = () => abrirModal("modalEliminar");
+
+        function confirmarEliminarCliente() {
+            alert("Cuenta eliminada (simulado)");
+            cerrarModal("modalEliminar");
+        }
+    </script>
+
+</body>
+</html>

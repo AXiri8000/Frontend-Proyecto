@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🚨 Alertas - Admin</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../admin/alertas.html" class="active">🚨 Alertas</a>
+            <a href="../admin/asignacion_inventario.html">🔗 Asignacion de Inventario</a>
+            <a href="../admin/camiones.html">🚛 Camiones</a>
+            <a href="../admin/clientes.html">👥 Clientes</a>
+            <a href="../admin/combustibles.html">⛽ Combustible</a>
+            <a href="../admin/dashboard.html">📊 Dashboard</a>
+            <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../admin/inventario.html">📦 Inventario</a>
+            <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../admin/permisos.html">🔑 Permisos</a>
+            <a href="../admin/reportes.html">📈 Reportes</a>
+            <a href="../admin/roles.html">🔑 Roles</a>
+            <a href="../admin/rutas.html">🛣️ Rutas</a>
+            <a href="../admin/servicios.html">🚚 Servicios</a>
+            <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+            <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+            <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+        </nav>
+    </div>
+
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo">
+        <h1 class="titulo-perfil">Alertas del Sistema</h1>
+    </header>
+
+    <main class="container container-spaced">
+        <div class="card">
+            <h2>📝 Lista de Alertas</h2>
+            <button id="btnNuevoAlerta" class="btn btn-primary">➕ Nueva Alerta</button>
+
+            <table class="tabla" id="tablaAlertas">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Título</th><th>Descripción</th>
+                        <th>Prioridad</th><th>Estado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- MODALES ALERTAS -->
+    <!-- NUEVA ALERTA -->
+    <div id="modalNuevaAlerta" class="modal-overlay">
+        <div class="modal">
+            <h2>➕ Nueva Alerta</h2>
+            <form id="formNuevaAlerta" class="modal-form">
+                <div class="form-group">
+                    <label>ID Camión (opcional)</label>
+                    <input type="text" id="id_camion" maxlength="8" />
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Alerta *</label>
+                    <input type="text" id="tipo_alerta" required />
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Vencimiento (opcional)</label>
+                    <input type="date" id="fecha_vencimiento" />
+                </div>
+                <div class="form-group">
+                    <label>Prioridad</label>
+                    <select id="prioridad">
+                        <option value="">Seleccione...</option>
+                        <option value="Media">🟡 Media</option>
+                        <option value="Alta">🔴 Alta</option>
+                        <option value="Baja">🟢 Baja</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje *</label>
+                    <input type="text" id="mensaje" required />
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalNuevaAlerta')">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- VER ALERTA -->
+    <div id="modalVerAlerta" class="modal-overlay">
+        <div class="modal">
+            <h2>🔍 Detalles de la Alerta</h2>
+            <div class="form-group"><label>ID:</label><p id="ver_id"></p></div>
+            <div class="form-group"><label>Título:</label><p id="ver_tipo"></p></div>
+            <div class="form-group"><label>Mensaje:</label><p id="ver_mensaje"></p></div>
+            <div class="form-group"><label>Prioridad:</label><p id="ver_prioridad"></p></div>
+            <div class="form-group"><label>Estado:</label><p id="ver_estado"></p></div>
+            <div class="form-buttons">
+                <button class="btn-secondary" onclick="cerrarModal('modalVerAlerta')">❌ Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDITAR ALERTA -->
+    <div id="modalEditarAlerta" class="modal-overlay">
+        <div class="modal">
+            <h2>✏️ Editar Alerta</h2>
+            <form id="formEditarAlerta" class="modal-form">
+                <input type="hidden" id="editar_id" />
+                <div class="form-group">
+                    <label>Tipo de Alerta *</label>
+                    <input type="text" id="editar_tipo_alerta" required />
+                </div>
+                <div class="form-group">
+                    <label>Prioridad</label>
+                    <select id="editar_prioridad">
+                        <option value="">Seleccione...</option>
+                        <option value="Media">🟡 Media</option>
+                        <option value="Alta">🔴 Alta</option>
+                        <option value="Baja">🟢 Baja</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="editar_estado">
+                        <option value="">Seleccione...</option>
+                        <option>Pendiente ⏳</option>
+                        <option>Notificada 🔔</option>
+                        <option>Resuelta ✔️</option>
+                        <option>Ignorada 🚫</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje *</label>
+                    <input type="text" id="editar_mensaje" required />
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Actualizar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalEditarAlerta')">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ELIMINAR ALERTA -->
+    <div id="modalEliminarAlerta" class="modal-overlay">
+        <div class="modal">
+            <h2>🗑️ Confirmar Eliminación</h2>
+            <p>¿Seguro que deseas eliminar esta alerta?</p>
+            <input type="hidden" id="eliminar_id" />
+            <div class="form-buttons">
+                <button id="btnConfirmarEliminar" class="btn-primary">💾 Eliminar</button>
+                <button class="btn-secondary" onclick="cerrarModal('modalEliminarAlerta')">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/admin/alertas.controller.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+
+    <script>
+        document.getElementById("btnNuevoAlerta").onclick = () => abrirModal("modalNuevaAlerta");
+
+        function abrirModal(id) { document.getElementById(id).classList.add("active"); }
+        function cerrarModal(id) { document.getElementById(id).classList.remove("active"); }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🔑 Permisos - Admin</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <button id="menuToggle" class="menu-toggle">☰</button>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <h2 class="titulo-menu">Menú</h2>
+    <nav>
+      <a href="../admin/alertas.html">🚨 Alertas</a>
+      <a href="../admin/asignacion_inventario.html">🔗 Asignación de Inventario</a>
+      <a href="../admin/camiones.html">🚛 Camiones</a>
+      <a href="../admin/clientes.html">👥 Clientes</a>
+      <a href="../admin/combustibles.html">⛽ Combustible</a>
+      <a href="../admin/dashboard.html">📊 Dashboard</a>
+      <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+      <a href="../admin/inventario.html">📦 Inventario</a>
+      <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+      <a href="../admin/permisos.html" class="active">🔑 Permisos</a>
+      <a href="../admin/reportes.html">📈 Reportes</a>
+      <a href="../admin/roles.html">🔑 Roles</a>
+      <a href="../admin/rutas.html">🛣️ Rutas</a>
+      <a href="../admin/servicios.html">🚚 Servicios</a>
+      <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+      <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+      <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="../../assets/images/logo-1.png" class="logo" />
+    <h1 class="titulo-perfil">Permisos</h1>
+  </header>
+
+  <!-- CONTENIDO -->
+  <div class="container container-spaced">
+
+    <!-- FILTROS -->
+    <div class="card card-center">
+      <h2>🔍 Filtros</h2>
+
+      <div class="filters horizontal-filters">
+
+        <div class="filter-item">
+          <label>Módulo</label>
+          <input type="text" id="f_modulo" placeholder="Inventario, Camiones...">
+
+          <label>Acción</label>
+          <select id="f_accion">
+            <option value="">Todos</option>
+            <option value="Crear">🆕 Crear</option>
+            <option value="Leer">📖 Leer</option>
+            <option value="Actualizar">♻️ Actualizar</option>
+            <option value="Eliminar">🗑️ Eliminar</option>
+          </select>
+
+          <label>Buscar</label>
+          <input type="text" id="f_buscar" placeholder="Descripción...">
+        </div>
+
+        <div class="filter-buttons">
+          <button id="btnFiltrarPermisos" class="btn">🔍 Filtrar</button>
+          <button id="btnNuevoPermiso" class="btn">➕ Nuevo permiso</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+      <h2>🔑 Lista de Permisos</h2>
+      <table class="tabla" id="tblPermisos">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Módulo</th>
+            <th>Acción</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+  </div>
+
+  <!-- MODAL NUEVO PERMISO -->
+  <div id="modalNuevoPermiso" class="modal-overlay">
+    <div class="modal">
+      <h2>➕ Crear Permiso</h2>
+
+      <form id="formNuevoPermiso" class="modal-form">
+
+        <div class="form-group">
+          <label>Módulo *</label>
+          <input type="text" id="n_modulo" maxlength="50" required>
+        </div>
+
+        <div class="form-group">
+          <label>Acción *</label>
+          <select id="n_accion" required>
+            <option value="">Seleccione...</option>
+            <option value="Crear">🆕 Crear</option>
+            <option value="Leer">📖 Leer</option>
+            <option value="Actualizar">♻️ Actualizar</option>
+            <option value="Eliminar">🗑️ Eliminar</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción (opcional)</label>
+          <textarea id="n_descripcion" maxlength="200"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn">💾 Guardar</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalNuevoPermiso')">❌ Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PERMISO -->
+  <div id="modalEditarPermiso" class="modal-overlay">
+    <div class="modal">
+      <h2>✏️ Editar Permiso</h2>
+
+      <form id="formEditarPermiso" class="modal-form">
+
+        <input type="hidden" id="e_id_permiso">
+
+        <div class="form-group">
+          <label>Módulo *</label>
+          <input type="text" id="e_modulo" maxlength="50" required>
+        </div>
+
+        <div class="form-group">
+          <label>Acción *</label>
+          <select id="e_accion" required>
+            <option value="">Seleccione...</option>
+            <option value="Crear">🆕 Crear</option>
+            <option value="Leer">📖 Leer</option>
+            <option value="Actualizar">♻️ Actualizar</option>
+            <option value="Eliminar">🗑️ Eliminar</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="e_descripcion" maxlength="200"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn">💾 Guardar cambios</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalEditarPermiso')">❌ Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ELIMINAR -->
+  <div id="modalEliminarPermiso" class="modal-overlay">
+    <div class="modal modal-small">
+      <h2>⚠️ Confirmar eliminación</h2>
+      <p>¿Seguro que deseas eliminar este permiso?</p>
+
+      <div class="modal-actions">
+        <button id="btnEliminarPermiso" class="btn btn-danger">🗑️ Eliminar</button>
+        <button class="btn btn-cerrar" onclick="cerrarModal('modalEliminarPermiso')">❌ Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="../../js/script.js"></script>
+  <script src="../../js/utils/auth.js"></script>
+  <script type="module" src="../../js/admin/permisos.controller.js"></script>
+
+  <script>
+    // Abrir modal "Nuevo permiso"
+    document.getElementById("btnNuevoPermiso").addEventListener("click", () => {
+        abrirModal("modalNuevoPermiso");
+    });
+
+    // Abrir modal "Editar permiso"
+    window.abrirModalEditar = (id) => {
+        document.getElementById("e_id_permiso").value = id;
+        abrirModal("modalEditarPermiso");
+    };
+
+    function abrirModal(id) { document.getElementById(id).classList.add("active"); }
+    function cerrarModal(id) { document.getElementById(id).classList.remove("active"); }
+  </script>
+
+</body>
+</html>

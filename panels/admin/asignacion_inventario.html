@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+    <title>🔗 Asignación de Inventario</title>
+</head>
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../admin/alertas.html">🚨 Alertas</a>
+            <a href="../admin/asignacion_inventario.html" class="active">🔗 Asignacion de Inventario</a>
+            <a href="../admin/camiones.html">🚛 Camiones</a>
+            <a href="../admin/clientes.html">👥 Clientes</a>
+            <a href="../admin/combustibles.html">⛽ Combustible</a>
+            <a href="../admin/dashboard.html">📊 Dashboard</a>
+            <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../admin/inventario.html">📦 Inventario</a>
+            <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../admin/permisos.html">🔑 Permisos</a>
+            <a href="../admin/reportes.html">📈 Reportes</a>
+            <a href="../admin/roles.html">🔑 Roles</a>
+            <a href="../admin/rutas.html">🛣️ Rutas</a>
+            <a href="../admin/servicios.html">🚚 Servicios</a>
+            <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+            <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+            <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+        </nav>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo">
+        <h1 class="titulo-perfil">Asignación de Inventario</h1>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container container-spaced">
+
+        <!-- CARD FILTROS -->
+        <div class="card card-center">
+            <h2>🔍 Filtros</h2>
+
+            <div class="filters horizontal-filters">
+
+                <!-- FILTRO CAMIÓN -->
+                <div class="filter-item">
+                    <label>ID Camión</label>
+                    <input type="text" id="f_camion" maxlength="8" placeholder="Ej: C001">
+                </div>
+
+                <!-- FILTRO INVENTARIO -->
+                <div class="filter-item">
+                    <label>ID Inventario</label>
+                    <input type="number" id="f_inventario" placeholder="Ej: 10">
+                </div>
+
+                <!-- BOTONES CENTRADOS -->
+                <div class="filter-buttons">
+                    <button class="btn" onclick="AsignacionController.cargarAsignaciones()">🔍 Filtrar</button>
+                    <button class="btn" onclick="abrirModal('modalAsignacion')">➕ Nueva Asignación</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD REGISTROS -->
+        <div class="card card-h2">
+            <h2>📋 Lista de Asignaciones</h2>
+
+            <table class="tabla" id="tblAsignaciones">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID Camión</th>
+                        <th>ID Inventario</th>
+                        <th>Cantidad Asignada</th>
+                        <th>Motivo</th>
+                        <th>ID Mantenimiento</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- MODAL NUEVA ASIGNACIÓN -->
+    <div id="modalAsignacion" class="modal-overlay">
+        <div class="modal">
+            <h2>➕ Nueva Asignación</h2>
+
+            <form id="formNuevaAsignacion" class="modal-form">
+
+                <div class="form-group">
+                    <label>ID Camión *</label>
+                    <input type="text" id="a_camion" maxlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ID Inventario *</label>
+                    <input type="number" id="a_inventario" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad Asignada *</label>
+                    <input type="number" id="a_cantidad" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Motivo *</label>
+                    <select id="a_motivo" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Mantenimiento">🛠️ Mantenimiento</option>
+                        <option value="Reparación">🔧 Reparación</option>
+                        <option value="Uso Regular">🚚 Uso Regular</option>
+                        <option value="Emergencia">🚨 Emergencia</option>
+                        <option value="Otro">📁 Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ID Mantenimiento (Opcional)</label>
+                    <input type="number" id="a_mantenimiento">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalAsignacion')">❌ Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR ASIGNACIÓN -->
+    <div id="modalEditarAsignacion" class="modal-overlay">
+        <div class="modal">
+            <h2>✏️ Editar Asignación</h2>
+
+            <form id="formEditarAsignacion" class="modal-form">
+                <input type="hidden" id="editar_id">
+
+                <div class="form-group">
+                    <label>Cantidad Asignada *</label>
+                    <input type="number" id="editar_cantidad" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Motivo *</label>
+                    <select id="editar_motivo" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Mantenimiento">🛠️ Mantenimiento</option>
+                        <option value="Reparación">🔧 Reparación</option>
+                        <option value="Uso Regular">🚚 Uso Regular</option>
+                        <option value="Emergencia">🚨 Emergencia</option>
+                        <option value="Otro">📁 Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ID Mantenimiento (Opcional)</label>
+                    <input type="number" id="editar_mantenimiento">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Actualizar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalEditarAsignacion')">❌ Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/admin/asignacion_inventario.controller.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+
+    <script>
+        function abrirModal(id) { document.getElementById(id).classList.add("active"); }
+        function cerrarModal(id) { document.getElementById(id).classList.remove("active"); }
+    </script>
+
+</body>
+</html>

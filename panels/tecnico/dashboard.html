@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📊 Dashboard - Técnico</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <h2 class="titulo-menu">Menú</h2>
+      <nav>
+            <a href="../tecnico/tecnico.html">👤 Perfil</a>
+            <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
+            <a href="../tecnico/dashboard.html">📊 Dashboard</a>
+            <a href="../tecnico/inventario.html">📦 Inventario</a>
+            <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../tecnico/reportes.html">📄 Reportes</a>
+      </nav>
+      <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+      <img src="../../assets/images/logo-1.png" class="logo" />
+      <h1 class="titulo-perfil">Dashboard</h1>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+      <section class="resumen-grid">
+        <div class="tarjeta-resumen">
+          <h3>🛠️ Total mantenimientos</h3>
+          <p id="totalMantenimientos" class="numero">0</p>
+        </div>
+        <div class="tarjeta-resumen">
+          <h3>🔧 Mantenimientos abiertos</h3>
+          <p id="mantenimientosAbiertos" class="numero">0</p>
+        </div>
+        <div class="tarjeta-resumen">
+          <h3>📅 Último mantenimiento</h3>
+          <p id="ultimoMantenimiento" class="numero">—</p>
+        </div>
+      </section>
+
+      <section class="accesos-rapidos">
+        <a href="mantenimientos.html" class="quick-btn">🛠️ Gestionar Mantenimientos</a>
+        <a href="inventario.html" class="quick-btn">📦 Inventario</a>
+        <a href="alertas.html" class="quick-btn">🚨 Alertas</a>
+      </section>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/tecnico/dashboard.controller.js"></script>
+
+    <script>
+      function abrirModal(id){ document.getElementById(id).classList.add('active'); }
+      function cerrarModal(id){ document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+</html>

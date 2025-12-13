@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Cliente</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/styles.css">
+
+    <!-- Ícono del menú (Font Awesome opcional) -->
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menu-btn" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+
+        <nav>
+            <a href="../cliente/cliente.html">Perfil</a>
+            <a href="../cliente/dashboar.html">Dashboar</a>
+            <a href="../cliente/evaluaciones.html">Evaluaciones</a>
+            <a href="../cliente/solicitud.html">Solicitud de servicios</a>
+            <a href="../cliente/reportes.html">Reportes</a>
+            <a href="../cliente/historial.html">Historial</a>
+            <button id="logoutSidebar" class="btn-sidebar">Cerrar sesión</button>
+        </nav>
+
+        <button class="btn-sidebar" onclick="cerrarSesion()">Cerrar Sesión</button>
+    </aside>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("clienteData");
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/imagenes/logo.png" alt="Logo" class="logo">
+        <h1 class="titulo-perfil">Bienvenido, <span id="cliente-nombre"></span></h1>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="contenido-principal" class="container">
+        <!-- Aquí se cargan dinámicamente las secciones -->
+    </main>
+
+    <!-- SCRIPT -->
+    <script src="../../js/script.js"></script>
+
+</body>
+</html>

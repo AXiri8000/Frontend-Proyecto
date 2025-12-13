@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🛠️ Mantenimientos - Técnico</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <h2 class="titulo-menu">Menú</h2>
+      <nav>
+        <a href="../tecnico/tecnico.html">👤 Perfil</a>
+        <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
+        <a href="../tecnico/dashboard.html">📊 Dashboard</a>
+        <a href="../tecnico/inventario.html">📦 Inventario</a>
+        <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
+        <a href="../tecnico/reportes.html">📄 Reportes</a>
+      </nav>
+      <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+      <img src="../../assets/images/logo-1.png" class="logo" />
+      <h1 class="titulo-perfil">Mantenimientos</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container">
+
+      <!-- FILTRO -->
+      <section class="card card-center">
+        <h2>🔍 Filtrar Mantenimientos</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="filtroCamion" placeholder="ID Camión" />
+          <select id="filtroEstado">
+            <option value="">Todos</option>
+            <option value="Pendiente">⏳ Pendiente</option>
+            <option value="En Progreso">⚙️ En Progreso</option>
+            <option value="Cerrado">✅ Cerrado</option>
+          </select>
+          <button id="btnFiltrarMant" class="btn">🔎 Filtrar</button>
+        </div>
+      </section>
+
+      <!-- TABLA -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2>📋 Lista de Mantenimientos</h2>
+          <button id="btnNuevoMant" class="btn">➕ Nuevo mantenimiento</button>
+        </div>
+
+        <div class="table-container">
+          <table class="tabla" id="tablaMantenimientos">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Camión</th>
+                <th>Tipo</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalMant" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span id="closeModalMant" class="close-modal">&times;</span>
+        <h3 id="modalMantTitle">➕ Nuevo Mantenimiento</h3>
+
+        <form id="formMant">
+          <label>ID del camión</label>
+          <input id="m_id_camion" required />
+
+          <label>Tipo de Mantenimiento</label>
+          <select id="m_id_tipo" required></select>
+
+          <label>Fecha realizado</label>
+          <input id="m_fecha" type="date" required />
+
+          <label>Kilometraje</label>
+          <input id="m_km" type="number" required />
+
+          <label>Costo total</label>
+          <input id="m_costo" type="number" step="0.01" required />
+
+          <label>Descripción</label>
+          <textarea id="m_descripcion"></textarea>
+
+          <label>Estado</label>
+          <select id="m_estado">
+            <option value="">Seleccione...</option>
+            <option value="Pendiente">⏳ Pendiente</option>
+            <option value="En Progreso">⚙️ En Progreso</option>
+            <option value="Cerrado">✅ Cerrado</option>
+          </select>
+
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button type="submit" class="btn">💾 Guardar</button>
+            <button type="button" id="btnCancelarModal" class="btn btn-danger">❌ Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/tecnico/mantenimientos.controller.js"></script>
+
+</body>
+</html>

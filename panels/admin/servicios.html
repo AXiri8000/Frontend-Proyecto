@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🚚 Servicios - Admin</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <button id="menuToggle" class="menu-toggle">☰</button>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <h2 class="titulo-menu">Menú</h2>
+    <nav>
+      <a href="../admin/alertas.html">🚨 Alertas</a>
+      <a href="../admin/asignacion_inventario.html">🔗 Asignación de Inventario</a>
+      <a href="../admin/camiones.html">🚛 Camiones</a>
+      <a href="../admin/clientes.html">👥 Clientes</a>
+      <a href="../admin/combustibles.html">⛽ Combustible</a>
+      <a href="../admin/dashboard.html">📊 Dashboard</a>
+      <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+      <a href="../admin/inventario.html">📦 Inventario</a>
+      <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+      <a href="../admin/permisos.html">🔑 Permisos</a>
+      <a href="../admin/reportes.html">📈 Reportes</a>
+      <a href="../admin/roles.html">🔑 Roles</a>
+      <a href="../admin/rutas.html">🛣️ Rutas</a>
+      <a href="../admin/servicios.html" class="active">🚚 Servicios</a>
+      <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+      <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+      <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="../../assets/images/logo-1.png" class="logo" />
+    <h1 class="titulo-perfil">Servicios</h1>
+  </header>
+
+  <!-- CONTENIDO -->
+  <div class="container container-spaced">
+
+    <!-- FILTROS -->
+    <div class="card card-center">
+      <h2>🔍 Filtros</h2>
+
+        <div class="filters-eva">
+
+            <!-- FILA 1 -->
+            <div class="filter-row">
+            <label>ID Cliente</label>
+            <input type="text" id="f_id_cliente" placeholder="ID cliente">
+
+            <label>Estado</label>
+            <select id="f_id_estado">
+                <option value="">Todos</option>
+                <!-- Los estados se cargan solos -->
+            </select>
+            </div>
+
+            <div class="filter-row">
+            <!-- FILA 2 -->
+            <label>Fecha inicio</label>
+            <input type="date" id="f_fecha_inicio">
+
+            <label>Fecha fin</label>
+            <input type="date" id="f_fecha_fin">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="btn" onclick="filtrarServicios()">🔍 Filtrar</button>
+                <button class="btn" onclick="abrirModal('modalNuevoServicio')">➕ Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+      <h2>📝 Lista de Servicios</h2>
+      <div class="table-container">
+        <table class="tabla" id="tblServicios">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Camión (placa)</th>
+              <th>Estado</th>
+              <th>Fecha solicitud</th>
+              <th>Fecha inicio</th>
+              <th>Fecha fin</th>
+              <th>Tipo</th>
+              <th>Distancia (km)</th>
+              <th>Costo</th>
+              <th>Origen → Destino</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+  </div>
+
+  <!-- MODAL: NUEVO SERVICIO -->
+  <div id="modalNuevoServicio" class="modal-overlay">
+    <div class="modal">
+
+      <h2>➕ Crear Servicio</h2>
+      <form id="formNuevoServicio" class="modal-form">
+        <div class="form-group">
+          <label>ID Cliente *</label>
+          <input type="text" id="n_id_cliente" required>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de servicio *</label>
+          <select id="n_tipo_servicio" required>
+            <option value="">Seleccione...</option>
+            <option value="Remolque">🚛 Remolque</option>
+            <option value="Rescate">🆘 Rescate</option>
+            <option value="Cambio de neumáticos">🔧 Cambio de neumáticos</option>
+            <option value="Traslados">🚚 Traslados locales y de larga distancia</option>
+            <option value="Paso de corriente">⚡ Paso de corriente</option>
+            <option value="Suministros de combustible">⛽ Suministros de combustible</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Ubicación origen *</label>
+          <input type="text" id="n_ubicacion_origen" maxlength="200" required>
+        </div>
+
+        <div class="form-group">
+          <label>Ubicación destino *</label>
+          <input type="text" id="n_ubicacion_destino" maxlength="200" required>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción (opcional)</label>
+          <textarea id="n_descripcion"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn">💾 Guardar</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalNuevoServicio')">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ASIGNAR SERVICIO -->
+  <div id="modalAsignarServicio" class="modal-overlay">
+    <div class="modal">
+      <h2>🔗 Asignar Servicio</h2>
+      <form id="formAsignarServicio" class="modal-form">
+        <input type="hidden" id="asignar_id_servicio">
+        <div class="form-group">
+          <label>ID Camión *</label>
+          <input type="text" id="as_id_camion" maxlength="8" required>
+        </div>
+        <div class="form-group">
+          <label>ID Usuario que asigna *</label>
+          <input type="number" id="as_id_usuario_asigno" min="1" required>
+        </div>
+        <div class="form-group">
+          <label>Distancia (km)</label>
+          <input type="number" id="as_distancia_km" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label>Costo (opcional)</label>
+          <input type="number" id="as_costo_servicio" step="0.01" min="0">
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn">✅ Asignar</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalAsignarServicio')">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INICIAR SERVICIO -->
+  <div id="modalIniciarServicio" class="modal-overlay">
+    <div class="modal">
+      <h2>▶ Iniciar Servicio</h2>
+      <form id="formIniciarServicio" class="modal-form">
+        <input type="hidden" id="start_id_servicio">
+        <div class="form-group">
+          <p>¿Desea iniciar el servicio?</p>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn">▶ Iniciar</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalIniciarServicio')">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPLETAR SERVICIO -->
+  <div id="modalCompletarServicio" class="modal-overlay">
+    <div class="modal">
+      <h2>✔️ Completar Servicio</h2>
+      <form id="formCompletarServicio" class="modal-form">
+        <input type="hidden" id="complete_id_servicio">
+        <div class="form-group">
+          <label>Kilometraje final (opcional)</label>
+          <input type="number" id="complete_km_final" min="0">
+        </div>
+        <div class="form-group">
+          <label>Observaciones (opcional)</label>
+          <textarea id="complete_observaciones"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn">✔️ Completar</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalCompletarServicio')">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CANCELAR SERVICIO -->
+  <div id="modalCancelarServicio" class="modal-overlay">
+    <div class="modal">
+      <h2>✖️ Cancelar Servicio</h2>
+      <form id="formCancelarServicio" class="modal-form">
+        <input type="hidden" id="cancel_id_servicio">
+        <div class="form-group">
+          <label>Motivo / Observaciones</label>
+          <textarea id="cancel_observaciones"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-danger">❌ Cancelar servicio</button>
+          <button type="button" class="btn btn-cerrar" onclick="cerrarModal('modalCancelarServicio')">❌ Volver</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VER DETALLE SERVICIO -->
+  <div id="modalVerServicio" class="modal-overlay">
+    <div class="modal">
+      <h2>📄 Detalle del Servicio</h2>
+      <div id="detalleServicio">
+        <!-- se rellena dinámicamente con servicio -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="cerrarModal('modalVerServicio')">✖️ Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="../../js/script.js"></script>
+  <script src="../../js/utils/auth.js"></script>
+  <script type="module" src="../../js/admin/servicios.controller.js"></script>
+
+  <script>
+    function abrirModal(id) { document.getElementById(id)?.classList.add('active'); }
+    function cerrarModal(id) { document.getElementById(id)?.classList.remove('active'); }
+    window.abrirModal = abrirModal;
+    window.cerrarModal = cerrarModal;
+  </script>
+
+</body>
+</html>

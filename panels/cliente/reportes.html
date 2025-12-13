@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📄 Reportes - Cliente</title>
+    <link rel="stylesheet" href="../../css/styles.css" />
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../cliente/cliente.html">👤 Perfil</a>
+            <a href="../cliente/dashboard.html">📊 Dashboard</a>
+            <a href="../cliente/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../cliente/historial.html">📚 Historial</a>
+            <a href="../cliente/reportes.html" class="active">📄 Reportes</a>
+            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
+            
+            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo" />
+        <h1 class="titulo-perfil">Reportes</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container container-spaced">
+
+        <section class="card card-center">
+            <h2>📊 Generar Reporte</h2>
+
+            <label>Tipo de reporte:</label>
+            <select id="tipoReporte">
+                <option value="">Seleccione...</option>
+                <option value="evaluaciones">📝 Evaluaciones</option>
+                <option value="solicitudes">📩 Solicitudes</option>
+                <option value="historial">📚 Historial</option>
+            </select>
+
+            <button id="btnGenerar" class="btn">📄 Generar</button>
+        </section>
+
+        <section class="card card-h2">
+            <h2>📝 Resultados</h2>
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Detalle</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaReportes"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../../js/utils/http.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+    <script src="../../js/cliente/reportes.service.js"></script>
+    <script src="../../js/cliente/reportes.ui.js"></script>
+    <script src="../../js/cliente/reportes.controller.js"></script>
+
+    <script>
+        menuToggle.onclick = () => sidebar.classList.toggle("sidebar-open");
+        logoutSidebar.onclick = () => {
+            sessionStorage.clear();
+            location.href = "../../index.html";
+        };
+    </script>
+
+</body>
+
+</html>

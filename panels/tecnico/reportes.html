@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📄 Reportes - Técnico</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <h2 class="titulo-menu">Menú</h2>
+      <nav>
+        <a href="../tecnico/tecnico.html">👤 Perfil</a>
+        <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
+        <a href="../tecnico/dashboard.html">📊 Dashboard</a>
+        <a href="../tecnico/inventario.html">📦 Inventario</a>
+        <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
+        <a href="../tecnico/reportes.html">📄 Reportes</a>
+      </nav>
+      <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+      <img src="../../assets/images/logo-1.png" class="logo" />
+      <h1 class="titulo-perfil">Reportes</h1>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+      <section class="card card-center">
+        <h2>📝 Generar Reportes</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="r_id_camion" placeholder="ID Camión" />
+          <label>Fecha inicio</label><input id="r_fecha_inicio" type="date" />
+          <label>Fecha fin</label><input id="r_fecha_fin" type="date" />
+        </div>
+        <!-- BOTONES CENTRADOS -->
+        <div class="filter-buttons">
+            <button class="btn" onclick="btnReporteCostos()">💰 Costos mantenimiento</button>
+            <button class="btn" onclick="btnReporteInventario('modalNuevaEvaluacion')">📦 Inventario utilizado</button>
+          </div>
+      </section>
+
+      <section class="card card-h2">
+        <h2>📋 Resultados</h2>
+        <div id="resultadosReportes" class="table-container"></div>
+      </section>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/tecnico/reportes.controller.js"></script>
+
+</body>
+</html>

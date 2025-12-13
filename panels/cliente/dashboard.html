@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Panel - Cliente</title>
+
+    <link rel="stylesheet" href="../../css/styles.css">
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../cliente/cliente.html">👤 Perfil</a>
+            <a href="../cliente/dashboard.html" class="active">📊 Dashboard</a>
+            <a href="../cliente/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../cliente/historial.html">📚 Historial</a>
+            <a href="../cliente/reportes.html">📄 Reportes</a>
+            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
+
+            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" alt="Logo" class="logo">
+        <h1 class="titulo-perfil">Dashboard</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container">
+
+        <!-- TARJETAS DE RESUMEN -->
+        <section class="resumen-grid">
+
+            <div class="tarjeta-resumen">
+                <h3>📄 Total solicitudes</h3>
+                <p id="totalSolicitudes" class="numero">0</p>
+            </div>
+
+            <div class="tarjeta-resumen">
+                <h3>⏳ Solicitudes pendientes</h3>
+                <p id="pendientes" class="numero">0</p>
+            </div>
+
+            <div class="tarjeta-resumen">
+                <h3>🕒 Último registro</h3>
+                <p id="ultimoRegistro" class="numero">—</p>
+            </div>
+
+        </section>
+
+        <!-- ACCESOS RÁPIDOS -->
+        <section class="accesos-rapidos">
+            <a href="../cliente/solicitud.html" class="quick-btn">
+                ➕ Nueva Solicitud
+            </a>
+
+            <a href="../cliente/historial.html" class="quick-btn">
+                🕒 Historial
+            </a>
+
+            <a href="../cliente/evaluaciones.html" class="quick-btn">
+                ⭐ Evaluar Servicio
+            </a>
+        </section>
+
+    </main>
+
+    <script src="../../js/script.js"></script>
+
+</body>
+</html>

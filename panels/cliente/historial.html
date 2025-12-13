@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Historial - Cliente</title>
+    <link rel="stylesheet" href="../../css/styles.css" />
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../cliente/cliente.html">👤 Perfil</a>
+            <a href="../cliente/dashboard.html">📊 Dashboard</a>
+            <a href="../cliente/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../cliente/historial.html" class="active">📚 Historial</a>
+            <a href="../cliente/reportes.html">📄 Reportes</a>
+            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
+            
+            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo" />
+        <h1 class="titulo-perfil">Historial</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container container-spaced">
+
+        <section class="card card-h2">
+            <h2>📝 Historial de Actividades</h2>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Acción</th>
+                        <th>Detalle</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaHistorial"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../../js/utils/http.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+    <script src="../../js/cliente/historial.service.js"></script>
+    <script src="../../js/cliente/historial.ui.js"></script>
+    <script src="../../js/cliente/historial.controller.js"></script>
+
+    <script>
+        menuToggle.onclick = () => sidebar.classList.toggle("sidebar-open");
+        logoutSidebar.onclick = () => {
+            sessionStorage.clear();
+            location.href = "../../index.html";
+        };
+    </script>
+
+</body>
+
+</html>

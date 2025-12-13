@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📦 Inventario - Técnico</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <h2 class="titulo-menu">Menú</h2>
+      <nav>
+          <a href="../tecnico/tecnico.html">👤 Perfil</a>
+          <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
+          <a href="../tecnico/dashboard.html">📊 Dashboard</a>
+          <a href="../tecnico/inventario.html">📦 Inventario</a>
+          <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
+          <a href="../tecnico/reportes.html">📄 Reportes</a>
+      </nav>
+      <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+      <img src="../../assets/images/logo-1.png" class="logo" />
+      <h1 class="titulo-perfil">Inventario</h1>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+      <section class="card card-center">
+        <h2>🔍 Buscar ítems</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="buscarNombre" placeholder="Nombre" />
+          <select id="buscarCategoria">
+            <option value="">Todas</option>
+            <option>🔧 Repuesto</option>
+            <option>🛠️ Herramienta</option>
+            <option>🧴 Consumible</option>
+          </select>
+          <button id="btnBuscarInv" class="btn">🔎 Buscar</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📋 Ítems</h2>
+        <div class="table-container">
+          <table class="tabla" id="tablaInventario">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Cant.</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL EXCLUSIVO DEL INVENTARIO -->
+    <div id="modalInv">
+      <div class="modal-content">
+        <span id="closeModalInv" class="close-modal">&times;</span>
+        <h3 id="modalInvTitle">✏️ Editar ítem</h3>
+        <form id="formInv">
+          <label>Nombre</label>
+          <input id="inv_nombre" />
+          <label>Cantidad disponible</label>
+          <input id="inv_cantidad" type="number" />
+          <label>Cantidad mínima</label>
+          <input id="inv_minima" type="number" />
+          <label>Categoría</label>
+          <input id="inv_categoria" />
+
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary">💾 Guardar</button>
+            <button type="button" id="btnCancelarInv" class="btn btn-danger">❌ Cancelar</button>
+          </div>
+          
+        </form>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script type="module" src="../../js/tecnico/inventaio.controller.js"></script>
+
+    <script>
+      function abrirModal(id){ document.getElementById(id).classList.add('active'); }
+      function cerrarModal(id){ document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+</html>

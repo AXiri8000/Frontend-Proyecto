@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📝 Evaluaciones - Admin</title>
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../admin/alertas.html">🚨 Alertas</a>
+            <a href="../admin/asignacion_inventario.html">🔗 Asignacion de Inventario</a>
+            <a href="../admin/camiones.html">🚛 Camiones</a>
+            <a href="../admin/clientes.html">👥 Clientes</a>
+            <a href="../admin/combustibles.html">⛽ Combustible</a>
+            <a href="../admin/dashboard.html">📊 Dashboard</a>
+            <a href="../admin/evaluaciones.html" class="active">📝 Evaluaciones</a>
+            <a href="../admin/inventario.html">📦 Inventario</a>
+            <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../admin/permisos.html">🔑 Permisos</a>
+            <a href="../admin/reportes.html">📈 Reportes</a>
+            <a href="../admin/roles.html">🔑 Roles</a>
+            <a href="../admin/rutas.html">🛣️ Rutas</a>
+            <a href="../admin/servicios.html">🚚 Servicios</a>
+            <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+            <a href="../admin/usuarios.html">👤 Usuarios</a>
+
+            <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+        </nav>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo">
+        <h1 class="titulo-perfil">Evaluaciones</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="container container-spaced">
+
+        <!-- TARJETA FILTROS -->
+        <div class="card card-center">
+            <h2>🔍 Filtros</h2>
+
+            <div class="filters-eva">
+                <!-- FILA 1 -->
+                <div class="filter-row">
+                    <label>ID Evaluación</label>
+                    <input type="text" id="filtro_id_eval">
+                    <label>ID Cliente</label>
+                    <input type="text" id="filtro_id_cliente">
+                    <label>Fecha Inicio</label>
+                    <input type="date" id="filtro_fecha_inicio">
+                </div>
+
+                <!-- FILA 2 -->
+                <div class="filter-row">
+                    <label>Placa Camión</label>
+                    <input type="text" id="filtro_placa">
+                    <label>Estado</label>
+                    <select id="filtro_estado">
+                        <option value="">📋 Todos</option>
+                        <option value="Pendiente">⏳ Pendiente</option>
+                        <option value="Completado">✅ Completado</option>
+                        <option value="Cancelado">❌ Cancelado</option>
+                    </select>
+                    <label>Inspector</label>
+                    <input type="text" id="filtro_inspector">
+                </div>
+
+                <!-- BOTONES CENTRADOS -->
+                <div class="filter-buttons">
+                    <button class="btn" onclick="filtrarEvaluaciones()">🔍 Filtrar</button>
+                    <button class="btn" onclick="abrirModal('modalNuevaEvaluacion')">➕ Nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="card">
+            <h2>📝 Lista de Evaluaciones</h2>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Camión</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaEvaluaciones">
+                    <!-- Se llena dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- MODAL NUEVA EVALUACION -->
+    <div id="modalNuevaEvaluacion" class="modal-overlay">
+        <div class="modal">
+            <h2>➕ Nueva Evaluación</h2>
+
+            <form id="formNuevaEvaluacion" class="modal-form">
+
+                <div class="form-group">
+                    <label>ID Evaluación *</label>
+                    <input type="text" id="nuevo_id_eval" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ID Cliente *</label>
+                    <input type="text" id="nuevo_id_cliente" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Placa Camión *</label>
+                    <input type="text" id="nuevo_placa" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha *</label>
+                    <input type="date" id="nuevo_fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Inspector *</label>
+                    <input type="text" id="nuevo_inspector" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalNuevaEvaluacion')">❌ Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("sidebar-open");
+            document.getElementById("overlay").classList.toggle("active");
+        }
+
+        function abrirModal(id) {
+            document.getElementById(id).classList.add("active");
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).classList.remove("active");
+        }
+    </script>
+
+</body>
+</html>

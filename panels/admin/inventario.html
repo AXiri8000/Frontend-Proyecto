@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📦 Inventario - Admin</title>
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <h2 class="titulo-menu">Menú</h2>
+        <nav>
+            <a href="../admin/alertas.html">🚨 Alertas</a>
+            <a href="../admin/asignacion_inventario.html">🔗 Asignación de Inventario</a>
+            <a href="../admin/camiones.html">🚛 Camiones</a>
+            <a href="../admin/clientes.html">👥 Clientes</a>
+            <a href="../admin/combustibles.html">⛽ Combustible</a>
+            <a href="../admin/dashboard.html">📊 Dashboard</a>
+            <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+            <a href="../admin/inventario.html" class="active">📦 Inventario</a>
+            <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+            <a href="../admin/permisos.html">🔑 Permisos</a>
+            <a href="../admin/reportes.html">📈 Reportes</a>
+            <a href="../admin/roles.html">🔑 Roles</a>
+            <a href="../admin/rutas.html">🛣️ Rutas</a>
+            <a href="../admin/servicios.html">🚚 Servicios</a>
+            <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
+            <a href="../admin/usuarios.html">👤 Usuarios</a>
+           
+            <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+        </nav>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="../../assets/images/logo-1.png" class="logo">
+        <h1 class="titulo-perfil">Inventario</h1>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="container container-spaced">
+
+        <!-- TARJETA FILTROS -->
+        <div class="card card-center">
+            <h2>🔍 Filtros</h2>
+
+            <div class="filters horizontal-filters">
+
+                <div class="filter-item">
+                    <label>Nombre</label>
+                    <input type="text" id="f_nombre">
+
+                    <label>Categoría</label>
+                    <select id="f_categoria">
+                        <option value="">📋 Todas</option>
+                        <option value="Repuesto">🔧 Repuesto</option>
+                        <option value="Herramienta">🛠️ Herramienta</option>
+                        <option value="Consumible">🧴 Consumible</option>
+                        <option value="Lubricante">🛢️ Lubricante</option>
+                        <option value="Llanta">🛞 Llanta</option>
+                        <option value="Batería">🔋 Batería</option>
+                        <option value="Filtro">🧽 Filtro</option>
+                        <option value="Otro">📦 Otro</option>
+                    </select>
+
+                    <label>Estado</label>
+                    <select id="f_estado">
+                        <option value="">📋 Todos</option>
+                        <option value="true">✅ Activo</option>
+                        <option value="false">⛔ Inactivo</option>
+                    </select>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="filter-buttons">
+                    <button id="btnFiltrarInventario" class="btn">🔍 Filtrar</button>
+                    <button id="btnNuevoInventario" class="btn">➕ Nuevo ítem</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="card">
+            <h2>📝 Lista de Items</h2>
+
+            <table class="tabla" id="tblInventario">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Cant. Disponible</th>
+                        <th>Unidad</th>
+                        <th>Costo (₡)</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- MODAL NUEVO ITEM -->
+    <div id="modalInventarioNuevo" class="modal-overlay">
+        <div class="modal">
+            <h2>➕ Nuevo Ítem</h2>
+
+            <form id="formNuevoInventario" class="modal-form">
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="n_nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="n_descripcion" placeholder="Opcional"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="n_categoria" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Repuesto">🔧 Repuesto</option>
+                        <option value="Herramienta">🛠️ Herramienta</option>
+                        <option value="Consumible">🧴 Consumible</option>
+                        <option value="Lubricante">🛢️ Lubricante</option>
+                        <option value="Llanta">🛞 Llanta</option>
+                        <option value="Batería">🔋 Batería</option>
+                        <option value="Filtro">🧽 Filtro</option>
+                        <option value="Otro">📦 Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad Disponible</label>
+                    <input type="number" id="n_cantidad_disponible" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad Mínima</label>
+                    <input type="number" id="n_cantidad_minima" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Unidad de Medida</label>
+                    <select id="n_unidad_medida" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Unidad">🔢 Unidad</option>
+                        <option value="Litro">🧪 Litro</option>
+                        <option value="Kilogramo">⚖️ Kilogramo</option>
+                        <option value="Metro">📏 Metro</option>
+                        <option value="Caja">📦 Caja</option>
+                        <option value="Set">🧰 Set</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Costo Unitario (₡)</label>
+                    <input type="number" id="n_costo_unitario" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalInventarioNuevo')">❌ Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR ITEM -->
+    <div id="modalInventarioEditar" class="modal-overlay">
+        <div class="modal">
+            <h2>✏️ Editar Ítem</h2>
+
+            <form id="formEditarInventario" class="modal-form">
+
+                <input type="hidden" id="e_id">
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="e_nombre">
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="e_descripcion"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="e_categoria">
+                        <option value="">Seleccione...</option>
+                        <option value="Repuesto">🔧 Repuesto</option>
+                        <option value="Herramienta">🛠️ Herramienta</option>
+                        <option value="Consumible">🧴 Consumible</option>
+                        <option value="Lubricante">🛢️ Lubricante</option>
+                        <option value="Llanta">🛞 Llanta</option>
+                        <option value="Batería">🔋 Batería</option>
+                        <option value="Filtro">🧽 Filtro</option>
+                        <option value="Otro">📦 Otro</option>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad Disponible</label>
+                    <input type="number" id="e_cantidad_disponible" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad Mínima</label>
+                    <input type="number" id="e_cantidad_minima" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Unidad de Medida</label>
+                    <select id="e_unidad_medida">
+                        <option value="Unidad">🔢 Unidad</option>
+                        <option value="Litro">🧪 Litro</option>
+                        <option value="Kilogramo">⚖️ Kilogramo</option>
+                        <option value="Metro">📏 Metro</option>
+                        <option value="Caja">📦 Caja</option>
+                        <option value="Set">🧰 Set</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Costo Unitario (₡)</label>
+                    <input type="number" id="e_costo_unitario" step="0.01" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="e_activo">
+                        <option value="">Seleccione...</option>
+                        <option value="true">✅ Activo</option>
+                        <option value="false">⛔ Inactivo</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">💾 Actualizar</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModal('modalInventarioEditar')">❌ Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/script.js"></script>
+    <script src="../../js/utils/auth.js"></script>
+    <script type="module" defer src="../../js/admin/inventario.controller.js"></script>
+
+    <script>
+        function abrirModal(id) { document.getElementById(id).classList.add("active"); }
+        function cerrarModal(id) { document.getElementById(id).classList.remove("active"); }
+    </script>
+
+</body>
+</html>

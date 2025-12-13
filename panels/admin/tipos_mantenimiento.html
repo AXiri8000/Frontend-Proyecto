@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🧾 Tipos de Mantenimiento - Admin</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <button id="menuToggle" class="menu-toggle">☰</button>
+
+  <div class="sidebar" id="sidebar">
+    <h2 class="titulo-menu">Menú</h2>
+    <nav>
+      <a href="../admin/alertas.html">🚨 Alertas</a>
+      <a href="../admin/asignacion_inventario.html">🔗 Asignación de Inventario</a>
+      <a href="../admin/camiones.html">🚛 Camiones</a>
+      <a href="../admin/clientes.html">👥 Clientes</a>
+      <a href="../admin/combustibles.html">⛽ Combustible</a>
+      <a href="../admin/dashboard.html">📊 Dashboard</a>
+      <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
+      <a href="../admin/inventario.html">📦 Inventario</a>
+      <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
+      <a href="../admin/permisos.html">🔑 Permisos</a>
+      <a href="../admin/reportes.html">📈 Reportes</a>
+      <a href="../admin/roles.html">🔑 Roles</a>
+      <a href="../admin/rutas.html">🛣️ Rutas</a>
+      <a href="../admin/servicios.html">🚚 Servicios</a>
+      <a href="../admin/tipos_mantenimiento.html" class="active">🧾 Tipos</a>
+      <a href="../admin/usuarios.html">👤 Usuarios</a>
+      
+      <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <header class="header">
+    <img src="../../assets/images/logo-1.png" class="logo" />
+    <h1 class="titulo-perfil">Tipos de Mantenimiento</h1>
+  </header>
+
+  <div class="container container-spaced">
+    
+    <!-- TARJETA FILTROS -->
+    <div class="card card-center">
+      <h2>🔍 Filtros</h2>
+        
+      <div class="filters horizontal-filters">
+
+        <div class="filter-item">
+          <label>Estado</label>
+          <select id="f_tipo_activo">
+            <option value="">Todos</option>
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </div>
+
+        <div class="filter-buttons">
+          <button id="btnFiltrarTipos" class="btn">🔍 Filtrar</button>
+          <button id="btnNuevoTipo" class="btn">➕ Nuevo tipo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧾 Lista de Tipos</h2>
+      <table class="tabla" id="tblTiposMantenimiento">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Frecuencia (km)</th>
+            <th>Frecuencia (días)</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- MODAL NUEVO TIPO -->
+  <div id="modalNuevoTipo" class="modal-overlay">
+    <div class="modal">
+      <h2>➕ Nuevo Tipo</h2>
+      <form id="formNuevoTipo" class="modal-form">
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" id="t_nombre" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="t_descripcion"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Frecuencia (km)</label>
+          <input type="number" id="t_frecuencia_km" min="1">
+        </div>
+        <div class="form-group">
+          <label>Frecuencia (días)</label>
+          <input type="number" id="t_frecuencia_dias" min="1">
+        </div>
+        <div class="form-group">
+          <label>Activo</label>
+          <select id="t_activo">
+            <option value="true">✅ Activo</option>
+            <option value="false">❌ Inactivo</option>
+          </select>
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="btn-primary">💾 Guardar</button>
+          <button type="button" class="btn-secondary" onclick="cerrarModal('modalNuevoTipo')">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR TIPO -->
+  <div id="modalEditarTipo" class="modal-overlay">
+    <div class="modal">
+      <h2>✏️ Editar Tipo</h2>
+      <form id="formEditarTipo" class="modal-form">
+        <input type="hidden" id="et_id">
+        <div class="form-group"><label>Nombre *</label>
+        <input id="et_nombre" required></div>
+        <div class="form-group"><label>Descripción</label>
+        <textarea id="et_descripcion"></textarea></div>
+        <div class="form-group"><label>Frecuencia (km)</label>
+        <input type="number" id="et_frecuencia_km" min="1"></div>
+        <div class="form-group"><label>Frecuencia (días)</label>
+        <input type="number" id="et_frecuencia_dias" min="1"></div>
+        <div class="form-group"><label>Activo</label>
+          <select id="et_activo">
+            <option value="true">✅ Activo</option>
+            <option value="false">❌ Inactivo</option>
+          </select>
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="btn-primary">💾 Actualizar</button>
+          <button type="button" class="btn-secondary" onclick="cerrarModal('modalEditarTipo')">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../js/script.js"></script>
+  <script src="../../js/utils/auth.js"></script>
+  <script type="module" src="../../js/admin/tipos_mantenimiento.controller.js"></script>
+
+  <script>
+    // Abrir modal "Nuevo Tipo de Mantenimiento"
+    document.getElementById("btnNuevoTipo").addEventListener("click", () => {
+        abrirModal("modalNuevoTipo");
+    });
+
+    // Abrir modal "Editar Tipo"
+    window.abrirModalEditarTipo = (id) => {
+        document.getElementById("e_id_tipo").value = id;
+        abrirModal("modalEditarTipo");
+    };
+
+    function abrirModal(id) { document.getElementById(id).classList.add("active"); }
+    function cerrarModal(id) { document.getElementById(id).classList.remove("active"); }
+  </script>
+</body>
+</html>
