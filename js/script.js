@@ -1,4 +1,21 @@
-// =========================================
+// script.js
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("overlay");
+
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+    overlay.classList.toggle("active");
+  });
+
+  overlay.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+  });
+});
+
+/* =========================================
 //  VALIDACIÓN DE SESIÓN (TEMPORAL)
 // =========================================
 function verificarSesion() {
@@ -255,4 +272,5 @@ function cargarHistorial() {
 window.addEventListener("DOMContentLoaded", () => {
     const cont = document.getElementById("contenido-principal");
     if (cont) cargarSeccion("dashboard");
-});
+}); 
+*/

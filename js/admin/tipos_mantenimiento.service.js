@@ -1,4 +1,4 @@
-const base = "/api/mantenimientos/tipos";
+const base = "/api/v1/mantenimientos/tipos";
 export const TiposMantenimientoService = {
   listar: async (params = {}) => {
     const qs = new URLSearchParams(params).toString();

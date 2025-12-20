@@ -1,5 +1,5 @@
 // js/cliente/evaluaciones.service.js
-const API_BASE = "http://localhost:3000/api/evaluaciones";
+const API_BASE = "http://localhost:3000/api/v1/evaluaciones";
 
 export const EvaluacionesService = {
   async listarEvaluacionesCliente() {

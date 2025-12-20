@@ -1,6 +1,6 @@
 import { http } from "../utils/http.js";
 
-const BASE_URL = "http://localhost:3000/api/alertas";
+const BASE_URL = "http://localhost:3000/api/v1/alertas";
 
 export const AlertasService = {
     listar() {

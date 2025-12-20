@@ -1,7 +1,7 @@
 // js/cliente/solicitud.service.js
 import { http } from "../utils/http.js";
 
-const API_URL = "http://localhost:3000/api/v1/solicitudes";
+const API_URL = "http://localhost:3000/api/v1/servicios";
 
 export function crearSolicitud(data) {
     return http(API_URL, "POST", data);

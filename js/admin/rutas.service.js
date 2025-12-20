@@ -1,7 +1,7 @@
 // src/js/admin/rutas.service.js
 import { http } from "../utils/http.js";
 
-const BASE = "http://localhost:3000/api/rutas";
+const BASE = "http://localhost:3000/api/v1/rutas";
 
 export const RutasService = {
 

@@ -14,33 +14,39 @@
     <button id="menuToggle" class="menu-toggle">☰</button>
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+    <<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
         <h2 class="titulo-menu">Menú</h2>
-        <nav>
-            <a href="../tecnico/tecnico.html">👤 Perfil</a>
-            <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
-            <a href="../tecnico/dashboard.html">📊 Dashboard</a>
-            <a href="../tecnico/inventario.html">📦 Inventario</a>
-            <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
-            <a href="../tecnico/reportes.html">📄 Reportes</a>
-
-            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </div>
+        <nav class="sidebar-nav">
+            <ul>
+            <li><a href="../tecnico/alertas.html" class="active"><i class="fas fa-users"></i> Alertas</a></li>
+            <li><a href="../tecnico/dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="../tecnico/inventario.html"><i class="fas fa-clipboard-check"></i> Inventario</a></li>
+            <li><a href="../tecnico/mantenimientos.html"><i class="fas fa-chart-pie"></i> Mantenimientos</a></li>
+            <li><a href="../tecnico/reportes.html"><i class="fas fa-chart-pie"></i> Reportes</a></li>
+            <li><a href="../tecnico/tecnico.html"><i class="fas fa-shipping-fast"></i> Tecnico</a></li>
+            </ul>
+            <button class="btn-sidebar" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
         </nav>
     </aside>
 
     <!-- HEADER -->
     <header class="header">
-        <img src="../../assets/images/logo-1.png" class="logo" />
-        <h1 class="titulo-perfil">Alertas</h1>
+      <img src="../../assets/images/logo-1.png" class="logo">
+      <h1 class="titulo-perfil">Gestión de Alertas</h1>
     </header>
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="container container-spaced">
 
         <!-- FILTROS -->
-        <section class="card card-center card-filtro">
-          <h2>🔍 Filtrar Alertas</h2>
-          <div class="filtros">
++      <section class="card card-center card-filtro">
+        <h2>🔍 Filtrar Alertas</h2>
+        <div class="filters">
+          <div class="filter-row">
             <input id="filtroCamionAl" placeholder="ID Camión" class="input"/>
             <select id="filtroTipoAl" class="input">
               <option value="">Seleccione...</option>
@@ -49,9 +55,13 @@
               <option value="Seguro">🔒 Vencimiento Seguro</option>
               <option value="Otro">❗ Otro</option>
             </select>
+          </div>
+
+          <div class="filter-buttons">
             <button id="btnFiltrarAl" class="btn btn-primary">🔎 Filtrar</button>
           </div>
-        </section>
+        </div>
+      </section>
 
         <!-- TABLA DE ALERTAS -->
         <section class="card">

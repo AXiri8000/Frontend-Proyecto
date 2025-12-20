@@ -1,7 +1,7 @@
 // src/js/admin/usuarios.service.js
 import { http } from "../utils/http.js";
 
-const BASE = "http://localhost:3000/api/users";
+const BASE = "http://localhost:3000/api/v1/users";
 
 export const UsuariosService = {
 

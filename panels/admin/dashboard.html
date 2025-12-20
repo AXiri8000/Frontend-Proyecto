@@ -5,85 +5,85 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>📊 Dashboard - Admin</title>
 
-  <link rel="stylesheet" href="../../css/styles.css" />
+  <!-- Estilos -->
+  <link rel="stylesheet" href="../../css/Admin/Styles.css" />
   <script src="https://kit.fontawesome.com/a2e0e6ad65.js" crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="dashboard">
 
   <!-- BOTÓN HAMBURGUESA -->
-  <button id="menuToggle" class="menu-toggle">☰</button>
+  <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">
+    <i class="fas fa-bars"> ☰</i>
+  </button>
 
   <!-- SIDEBAR -->
-  <div class="sidebar" id="sidebar">
-    <h2 class="titulo-menu">Menú</h2>
-    <nav>
-      <a href="../admin/alertas.html">🚨 Alertas</a>
-      <a href="../admin/asignacion_inventario.html">🔗 Asignación de Inventario</a>
-      <a href="../admin/camiones.html">🚛 Camiones</a>
-      <a href="../admin/clientes.html">👥 Clientes</a>
-      <a href="../admin/combustibles.html">⛽ Combustible</a>
-      <a href="../admin/dashboard.html" class="active">📊 Dashboard</a>
-      <a href="../admin/evaluaciones.html">📝 Evaluaciones</a>
-      <a href="../admin/inventario.html">📦 Inventario</a>
-      <a href="../admin/mantenimientos.html">🛠️ Mantenimientos</a>
-      <a href="../admin/permisos.html">🔑 Permisos</a>
-      <a href="../admin/reportes.html">📈 Reportes</a>
-      <a href="../admin/roles.html">🔑 Roles</a>
-      <a href="../admin/rutas.html">🛣️ Rutas</a>
-      <a href="../admin/servicios.html">🚚 Servicios</a>
-      <a href="../admin/tipos_mantenimiento.html">🧾 Tipos</a>
-      <a href="../admin/usuarios.html">👤 Usuarios</a>
-
-      <button class="btn-sidebar" onclick="logout()">🔒 Cerrar sesión</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2 class="titulo-menu">Menú</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="../admin/alertas.html"><i class="fas fa-exclamation-triangle"></i> Alertas</a></li>
+        <li><a href="../admin/asignacion_inventario.html"><i class="fas fa-link"></i> Asignación de Inventario</a></li>
+        <li><a href="../admin/camiones.html"><i class="fas fa-truck"></i> Camiones</a></li>
+        <li><a href="../admin/clientes.html"><i class="fas fa-users"></i> Clientes</a></li>
+        <li><a href="../admin/combustibles.html"><i class="fas fa-gas-pump"></i> Combustible</a></li>
+        <li><a href="../admin/dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="../admin/evaluaciones.html"><i class="fas fa-clipboard-check"></i> Evaluaciones</a></li>
+        <li><a href="../admin/inventario.html"><i class="fas fa-boxes"></i> Inventario</a></li>
+        <li><a href="../admin/mantenimientos.html"><i class="fas fa-tools"></i> Mantenimientos</a></li>
+        <li><a href="../admin/permisos.html"><i class="fas fa-key"></i> Permisos</a></li>
+        <li><a href="../admin/reportes.html"><i class="fas fa-chart-pie"></i> Reportes</a></li>
+        <li><a href="../admin/roles.html"><i class="fas fa-user-shield"></i> Roles</a></li>
+        <li><a href="../admin/rutas.html"><i class="fas fa-road"></i> Rutas</a></li>
+        <li><a href="../admin/servicios.html"><i class="fas fa-shipping-fast"></i> Servicios</a></li>
+        <li><a href="../admin/tipos_mantenimiento.html"><i class="fas fa-file-alt"></i> Tipos</a></li>
+        <li><a href="../admin/usuarios.html"><i class="fas fa-user"></i> Usuarios</a></li>
+      </ul>
+      <button class="btn-sidebar" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+      </button>
     </nav>
-  </div>
+  </aside>
 
   <div id="overlay" class="overlay"></div>
 
   <!-- HEADER -->
   <header class="header">
-    <img src="../../assets/images/logo-1.png" class="logo" />
-    <h1 class="titulo-perfil">Dashboard</h1>
+    <img src="../../assets/images/logo-1.png" class="logo" alt="Logo Grúas Heredianas" />
+    <h1 class="titulo-perfil">Panel de Administración</h1>
   </header>
 
   <!-- CONTENIDO -->
   <main class="container container-spaced">
 
-    <!-- =========================
-         RESUMEN DE FLOTA
-    ========================== -->
+    <!-- RESUMEN DE FLOTA -->
     <section class="resumen-grid">
       <div class="tarjeta-resumen">
-        <h3>🚛 Total camiones</h3>
+        <h3><i class="fas fa-truck"></i> Total camiones</h3>
         <p id="totalCamiones" class="numero">0</p>
       </div>
-
       <div class="tarjeta-resumen">
-        <h3>🚚 Servicios activos</h3>
+        <h3><i class="fas fa-shipping-fast"></i> Servicios activos</h3>
         <p id="serviciosActivos" class="numero">0</p>
       </div>
-
       <div class="tarjeta-resumen alerta">
-        <h3>🚨 Alertas activas</h3>
+        <h3><i class="fas fa-exclamation-circle"></i> Alertas activas</h3>
         <p id="alertasActivas" class="numero">0</p>
       </div>
-
       <div class="tarjeta-resumen warning">
-        <h3>📦 Inventario bajo</h3>
+        <h3><i class="fas fa-box-open"></i> Inventario bajo</h3>
         <p id="inventarioBajo" class="numero">0</p>
       </div>
     </section>
 
-    <!-- =========================
-         FILTROS DE PERIODO
-    ========================== -->
-    <div class="card card-center">
-      <h2>📅 Filtros</h2>
-
+    <!-- FILTROS -->
+    <div class="card card-small">
+      <h2><i class="fas fa-calendar-alt"></i> Filtros</h2>
       <div class="filters horizontal-filters">
         <div class="filter-row">
-          <label>Mes</label>
+          <label for="f_mes">Mes</label>
           <select id="f_mes">
             <option value="">Todos</option>
             <option value="1">Enero</option>
@@ -100,28 +100,24 @@
             <option value="12">Diciembre</option>
           </select>
 
-          <label>Año</label>
+          <label for="f_anio">Año</label>
           <input type="number" id="f_anio" min="2020" placeholder="2025">
         </div>
-
         <div class="filter-buttons">
-          <button class="btn" onclick="cargarDashboard()">🔄 Actualizar</button>
+          <button class="btn" onclick="cargarDashboard()">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- =========================
-         INGRESOS
-    ========================== -->
+    <!-- TABLAS -->
     <div class="card">
-      <h2>💰 Ingresos mensuales</h2>
+      <h2><i class="fas fa-dollar-sign"></i> Ingresos mensuales</h2>
       <div class="table-container">
         <table class="tabla">
           <thead>
-            <tr>
-              <th>Mes</th>
-              <th>Total ingresos</th>
-            </tr>
+            <tr><th>Mes</th><th>Total ingresos</th></tr>
           </thead>
           <tbody id="tblIngresosMensuales"></tbody>
         </table>
@@ -129,33 +125,23 @@
     </div>
 
     <div class="card">
-      <h2>👥 Ingresos por cliente</h2>
+      <h2><i class="fas fa-user-friends"></i> Ingresos por cliente</h2>
       <div class="table-container">
         <table class="tabla">
           <thead>
-            <tr>
-              <th>Cliente</th>
-              <th>Total ingresos</th>
-            </tr>
+            <tr><th>Cliente</th><th>Total ingresos</th></tr>
           </thead>
           <tbody id="tblIngresosCliente"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- =========================
-         FLOTA
-    ========================== -->
     <div class="card">
-      <h2>⛽ Consumo de combustible por camión</h2>
+      <h2><i class="fas fa-gas-pump"></i> Consumo de combustible por camión</h2>
       <div class="table-container">
         <table class="tabla">
           <thead>
-            <tr>
-              <th>ID Camión</th>
-              <th>Placa</th>
-              <th>Litros consumidos</th>
-            </tr>
+            <tr><th>ID Camión</th><th>Placa</th><th>Litros consumidos</th></tr>
           </thead>
           <tbody id="tblConsumoCombustible"></tbody>
         </table>
@@ -163,52 +149,38 @@
     </div>
 
     <div class="card">
-      <h2>🚛 Uso de flota</h2>
+      <h2><i class="fas fa-truck-moving"></i> Uso de flota</h2>
       <div class="table-container">
         <table class="tabla">
           <thead>
-            <tr>
-              <th>ID Camión</th>
-              <th>Placa</th>
-              <th>Total servicios</th>
-            </tr>
+            <tr><th>ID Camión</th><th>Placa</th><th>Total servicios</th></tr>
           </thead>
           <tbody id="tblUsoFlota"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- =========================
-         ACTIVIDAD RECIENTE
-    ========================== -->
     <div class="card">
-      <h2>🕒 Servicios recientes</h2>
+      <h2><i class="fas fa-clock"></i> Servicios recientes</h2>
       <div class="table-container">
         <table class="tabla">
           <thead>
-            <tr>
-              <th>ID</th>
-              <th>Fecha</th>
-              <th>Cliente</th>
-              <th>Camión</th>
-            </tr>
+            <tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Camión</th></tr>
           </thead>
           <tbody id="tblServiciosRecientes"></tbody>
         </table>
       </div>
     </div>
 
-    <div class="card">
-      <h2>🚨 Alertas recientes</h2>
+    <div class="card card-h2">
+      <h2><i class="fas fa-bell"></i> Alertas recientes</h2>
       <div class="table-container">
         <table class="tabla">
           <thead>
             <tr>
               <th>ID</th>
               <th>Tipo</th>
-              <th>Descripción</th>
-              <th>Fecha</th>
-            </tr>
+              <th>Fecha</th></tr>
           </thead>
           <tbody id="tblAlertasRecientes"></tbody>
         </table>

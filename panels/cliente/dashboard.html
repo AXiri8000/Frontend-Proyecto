@@ -15,24 +15,29 @@
     <button id="menuToggle" class="menu-toggle">☰</button>
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+    <<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
         <h2 class="titulo-menu">Menú</h2>
-        <nav>
-            <a href="../cliente/cliente.html">👤 Perfil</a>
-            <a href="../cliente/dashboard.html" class="active">📊 Dashboard</a>
-            <a href="../cliente/evaluaciones.html">📝 Evaluaciones</a>
-            <a href="../cliente/historial.html">📚 Historial</a>
-            <a href="../cliente/reportes.html">📄 Reportes</a>
-            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
-
-            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </div>
+        <nav class="sidebar-nav">
+            <ul>
+            <li><a href="../cliente/cliente.html"><i class="fas fa-users"></i> Perfil</a></li>
+            <li><a href="../cliente/dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="../cliente/evaluaciones.html"><i class="fas fa-clipboard-check"></i> Evaluaciones</a></li>
+            <li><a href="../cliente/historial.html"><i class="fas fa-chart-pie"></i> Historial</a></li>
+            <li><a href="../cliente/reportes.html"><i class="fas fa-shipping-fast"></i> Reportes</a></li>
+            <li><a href="../cliente/solicitud.html"><i class="fas fa-shipping-fast"></i> Solicitud de Servicios</a></li>
+            </ul>
+            <button class="btn-sidebar" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
         </nav>
     </aside>
 
     <!-- HEADER -->
     <header class="header">
-        <img src="../../assets/images/logo-1.png" alt="Logo" class="logo">
-        <h1 class="titulo-perfil">Dashboard</h1>
+      <img src="../../assets/images/logo-1.png" class="logo">
+      <h1 class="titulo-perfil">Gestión de Reportes</h1>
     </header>
 
     <!-- CONTENIDO -->

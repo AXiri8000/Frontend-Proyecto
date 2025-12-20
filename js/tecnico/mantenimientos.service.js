@@ -1,6 +1,6 @@
 // js/tecnico/mantenimientos.service,js
 import { http } from '../utils/http.js';
-const BASE = 'http://localhost:3000/api/mantenimientos';
+const BASE = 'http://localhost:3000/api/v1/mantenimientos';
 
 export async function listarMantenimientos(filters = {}) {
   const q = new URLSearchParams(filters).toString();

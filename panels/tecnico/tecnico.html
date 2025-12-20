@@ -13,24 +13,29 @@
     <button id="menuToggle" class="menu-toggle">☰</button>
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+    <<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
         <h2 class="titulo-menu">Menú</h2>
-        <nav>
-            <a href="../tecnico/tecnico.html">👤 Perfil</a>
-            <a href="../tecnico/alertas.html" class="active">🚨 Alertas</a>
-            <a href="../tecnico/dashboard.html">📊 Dashboard</a>
-            <a href="../tecnico/inventario.html">📦 Inventario</a>
-            <a href="../tecnico/mantenimientos.html">🛠️ Mantenimientos</a>
-            <a href="../tecnico/reportes.html">📄 Reportes</a>
-            
-            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </div>
+        <nav class="sidebar-nav">
+            <ul>
+            <li><a href="../tecnico/alertas.html"><i class="fas fa-users"></i> Alertas</a></li>
+            <li><a href="../tecnico/dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="../tecnico/inventario.html"><i class="fas fa-clipboard-check"></i> Inventario</a></li>
+            <li><a href="../tecnico/mantenimientos.html"><i class="fas fa-chart-pie"></i> Mantenimientos/a></li>
+            <li><a href="../tecnico/reportes.html"><i class="fas fa-chart-pie"></i> Reportes</a></li>
+            <li><a href="../tecnico/tecnico.html" class="active"><i class="fas fa-shipping-fast"></i> Tecnico</a></li>
+            </ul>
+            <button class="btn-sidebar" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
         </nav>
     </aside>
 
     <!-- HEADER -->
     <header class="header">
-        <img src="../../assets/images/logo-1.png" alt="Logo" class="logo">
-        <h1 class="titulo-perfil">Perfil</h1>
+      <img src="../../assets/images/logo-1.png" class="logo">
+      <h1 class="titulo-perfil">Perfil</h1>
     </header>
 
     <main class="container">

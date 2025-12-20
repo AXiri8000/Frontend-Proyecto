@@ -1,7 +1,7 @@
 // src/js/admin/roles.service.js
 import { http } from "../utils/http.js";
 
-const BASE = "http://localhost:3000/api/roles";
+const BASE = "http://localhost:3000/api/v1/roles";
 
 export const RolesService = {
 

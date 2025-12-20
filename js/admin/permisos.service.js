@@ -1,7 +1,7 @@
 // src/js/admin/permisos.service.js
 import { http } from "../utils/http.js";
 
-const BASE = "http://localhost:3000/api/permisos";
+const BASE = "http://localhost:3000/api/v1/permisos";
 
 export const PermisosService = {
   listar(filters = {}) {

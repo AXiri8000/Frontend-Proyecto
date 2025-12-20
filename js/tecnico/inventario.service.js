@@ -1,6 +1,6 @@
 // js/tecnico/inventario.service.js
 import { http } from '../utils/http.js';
-const BASE = 'http://localhost:3000/api/inventario';
+const BASE = 'http://localhost:3000/api/v1/inventario';
 
 export async function listarInventario(filters = {}) {
   const q = new URLSearchParams(filters).toString();

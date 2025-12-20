@@ -1,4 +1,4 @@
-const baseUrl = "/api/mantenimientos";
+const baseUrl = "/api/v1/mantenimientos";
 
 export const MantenimientosService = {
   listar: async (params = {}) => {

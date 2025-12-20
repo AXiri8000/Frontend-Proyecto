@@ -1,103 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>📝 Evaluaciones - Cliente</title>
-    <link rel="stylesheet" href="../../css/styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📝 Evaluaciones - Cliente</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
 </head>
+<body class="dashboard">
 
-<body>
+  <!-- BOTÓN HAMBURGUESA -->
+  <button id="menuToggle" class="menu-toggle">☰</button>
 
-    <!-- BOTÓN HAMBURGUESA -->
-    <button id="menuToggle" class="menu-toggle">☰</button>
-
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+  <!-- SIDEBAR -->
+  <<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
         <h2 class="titulo-menu">Menú</h2>
-        <nav>
-            <a href="../cliente/cliente.html">👤 Perfil</a>
-            <a href="../cliente/dashboard.html">📊 Dashboard</a>
-            <a href="../cliente/evaluaciones.html" class="active">📝 Evaluaciones</a>
-            <a href="../cliente/historial.html">📚 Historial</a>
-            <a href="../cliente/reportes.html">📄 Reportes</a>
-            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
-            
-            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </div>
+        <nav class="sidebar-nav">
+            <ul>
+            <li><a href="../cliente/cliente.html"><i class="fas fa-users"></i> Perfil</a></li>
+            <li><a href="../cliente/dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="../cliente/evaluaciones.html" class="active"><i class="fas fa-clipboard-check"></i> Evaluaciones</a></li>
+            <li><a href="../cliente/historial.html"><i class="fas fa-chart-pie"></i> Historial</a></li>
+            <li><a href="../cliente/reportes.html"><i class="fas fa-shipping-fast"></i> Reportes</a></li>
+            <li><a href="../cliente/solicitud.html"><i class="fas fa-shipping-fast"></i> Solicitud de Servicios</a></li>
+            </ul>
+            <button class="btn-sidebar" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
         </nav>
     </aside>
 
-    <!-- HEADER -->
-    <header class="header">
-        <img src="../../assets/images/logo-1.png" class="logo" />
-        <h1 class="titulo-perfil">Evaluaciones</h1>
-    </header>
+  <!-- HEADER -->
+  <header class="header">
+    <img src="../../assets/images/logo-1.png" class="logo" alt="Logo Grúas Heredianas" />
+    <h1 class="titulo-perfil">Gestión de Evaluaciones</h1>
+  </header>
 
-    <!-- CONTENIDO -->
-    <main class="container container-spaced">
+  <!-- CONTENIDO -->
+  <main class="container container-spaced">
 
-        <!-- EVALUAR SERVICIO -->
-        <section class="card card-center">
-            <h2>🎯 Evaluar un Servicio</h2>
+    <!-- EVALUAR SERVICIO -->
+    <section class="card card-center">
+      <h2>🎯 Evaluar un Servicio</h2>
 
-            <label for="servicioSelect">Servicio:</label>
-            <select id="servicioSelect">
-                <option value="">Seleccione...</option>
-                <option value="Remolque">🚛 Remolque</option>
-                <option value="Rescate">🆘 Rescate</option>
-                <option value="Corriente">⚡ Paso de corriente</option>
-                <option value="Neumáticos">🔧 Cambio de neumáticos</option>
-                <option value="Traslados">🚚 Traslados locales y de larga distancia</option>
-            </select>
+      <label for="servicioSelect">Servicio:</label>
+      <select id="servicioSelect">
+        <option value="">Seleccione...</option>
+        <option value="Remolque">🚛 Remolque</option>
+        <option value="Rescate">🆘 Rescate</option>
+        <option value="Corriente">⚡ Paso de corriente</option>
+        <option value="Neumáticos">🔧 Cambio de neumáticos</option>
+        <option value="Traslados">🚚 Traslados locales y de larga distancia</option>
+      </select>
 
-            <label for="puntaje">Puntaje:</label>
-            <select id="puntaje">
-                <option value="1">1 ⭐</option>
-                <option value="2">2 ⭐⭐</option>
-                <option value="3">3 ⭐⭐⭐</option>
-                <option value="4">4 ⭐⭐⭐⭐</option>
-                <option value="5">5 ⭐⭐⭐⭐⭐</option>
-            </select>
+      <label for="puntaje">Puntaje:</label>
+      <select id="puntaje">
+        <option value="1">1 ⭐</option>
+        <option value="2">2 ⭐⭐</option>
+        <option value="3">3 ⭐⭐⭐</option>
+        <option value="4">4 ⭐⭐⭐⭐</option>
+        <option value="5">5 ⭐⭐⭐⭐⭐</option>
+      </select>
 
-            <label for="comentario">Comentario:</label>
-            <textarea id="comentario" placeholder="Opcional..."></textarea>
+      <label for="comentario">Comentario:</label>
+      <textarea id="comentario" placeholder="Opcional..."></textarea>
 
-            <button id="btnEvaluar" class="btn">📨 Enviar Evaluación</button>
-        </section>
+      <button id="btnEvaluar" class="btn">📨 Enviar Evaluación</button>
+    </section>
 
-        <!-- MIS EVALUACIONES -->
-        <section class="card card-h2">
-            <h2>📝 Mis Evaluaciones</h2>
-            <table class="tabla">
-                <thead>
-                    <tr>
-                        <th>Servicio</th>
-                        <th>Puntaje</th>
-                        <th>Comentario</th>
-                        <th>Fecha</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaEvaluaciones"></tbody>
-            </table>
-        </section>
+    <!-- MIS EVALUACIONES -->
+    <section class="card card-h2">
+      <h2>📝 Mis Evaluaciones</h2>
+      <div class="table-container">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Servicio</th>
+              <th>Puntaje</th>
+              <th>Comentario</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEvaluaciones"></tbody>
+        </table>
+      </div>
+    </section>
 
-    </main>
+  </main>
 
-    <!-- SCRIPTS -->
-    <script src="../../js/utils/http.js"></script>
-    <script src="../../js/utils/auth.js"></script>
-    <script src="../../js/cliente/evaluaciones.service.js"></script>
-    <script src="../../js/cliente/evaluaciones.ui.js"></script>
-    <script src="../../js/cliente/evaluaciones.controller.js"></script>
+  <!-- SCRIPTS -->
+  <script src="../../js/utils/http.js"></script>
+  <script src="../../js/utils/auth.js"></script>
+  <script src="../../js/cliente/evaluaciones.service.js"></script>
+  <script src="../../js/cliente/evaluaciones.ui.js"></script>
+  <script src="../../js/cliente/evaluaciones.controller.js"></script>
+  <script>
+    const toggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    toggle.addEventListener("click", () => sidebar.classList.toggle("active"));
 
-    <script>
-        menuToggle.onclick = () => sidebar.classList.toggle("sidebar-open");
-        logoutSidebar.onclick = () => {
-            sessionStorage.clear();
-            location.href = "../../index.html";
-        };
-    </script>
+    document.getElementById("logoutSidebar").addEventListener("click", () => {
+      sessionStorage.clear();
+      location.href = "../../index.html";
+    });
+  </script>
 </body>
-
 </html>

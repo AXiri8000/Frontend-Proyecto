@@ -1,7 +1,7 @@
 // src/js/admin/reportes.service.js
 import { http } from "../utils/http.js";
 
-const BASE = "http://localhost:3000/api/reportes";
+const BASE = "http://localhost:3000/api/v1/reportes";
 
 export const ReportesService = {
   listar(tipo, filtros = {}) {

@@ -1,7 +1,7 @@
 // js/admin/clientes.service.js
 import { http } from "../utils/http.js";
 
-const BASE_URL = "http://localhost:3000/api/clientes";
+const BASE_URL = "http://localhost:3000/api/v1/clientes";
 
 export const ClientesService = {
   listar(filters = {}) {

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>📄 Reportes - Cliente</title>
+    <title>📩 Solicitud de Servicios - Cliente</title>
     <link rel="stylesheet" href="../../css/styles.css" />
 </head>
 
@@ -14,54 +14,65 @@
     <button id="menuToggle" class="menu-toggle">☰</button>
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+   <<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
         <h2 class="titulo-menu">Menú</h2>
-        <nav>
-            <a href="../cliente/cliente.html">👤 Perfil</a>
-            <a href="../cliente/dashboard.html">📊 Dashboard</a>
-            <a href="../cliente/evaluaciones.html">📝 Evaluaciones</a>
-            <a href="../cliente/historial.html">📚 Historial</a>
-            <a href="../cliente/reportes.html" class="active">📄 Reportes</a>
-            <a href="../cliente/solicitud.html">📩 Solicitud de servicios</a>
-            
-            <button id="logoutSidebar" class="btn-sidebar">🔒 Cerrar sesión</button>
+    </div>
+        <nav class="sidebar-nav">
+            <ul>
+            <li><a href="../cliente/cliente.html"><i class="fas fa-users"></i> Perfil</a></li>
+            <li><a href="../cliente/dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="../cliente/evaluaciones.html"><i class="fas fa-clipboard-check"></i> Evaluaciones</a></li>
+            <li><a href="../cliente/historial.html"><i class="fas fa-chart-pie"></i> Historial</a></li>
+            <li><a href="../cliente/reportes.html" class="active"><i class="fas fa-shipping-fast"></i> Reportes</a></li>
+            <li><a href="../cliente/solicitud.html"><i class="fas fa-shipping-fast"></i> Solicitud de Servicios</a></li>
+            </ul>
+            <button class="btn-sidebar" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
         </nav>
     </aside>
 
     <!-- HEADER -->
     <header class="header">
-        <img src="../../assets/images/logo-1.png" class="logo" />
-        <h1 class="titulo-perfil">Reportes</h1>
+      <img src="../../assets/images/logo-1.png" class="logo">
+      <h1 class="titulo-perfil">Gestión de Solicitudes</h1>
     </header>
 
     <!-- CONTENIDO -->
     <main class="container container-spaced">
 
         <section class="card card-center">
-            <h2>📊 Generar Reporte</h2>
+            <h2>📝 Realizar Solicitud</h2>
 
-            <label>Tipo de reporte:</label>
-            <select id="tipoReporte">
+            <label>Servicio:</label>
+            <select id="servicio">
                 <option value="">Seleccione...</option>
-                <option value="evaluaciones">📝 Evaluaciones</option>
-                <option value="solicitudes">📩 Solicitudes</option>
-                <option value="historial">📚 Historial</option>
+                <option value="Remolque">🚛 Remolque</option>
+                <option value="Rescate">🆘 Rescate</option>
+                <option value="Corriente">⚡ Paso de corriente</option>
+                <option value="Neumáticos">🔧 Cambio de neumáticos</option>
+                <option value="Traslados">🚚 Traslados locales y de larga distancia</option>
             </select>
 
-            <button id="btnGenerar" class="btn">📄 Generar</button>
+            <label>Descripción:</label>
+            <textarea id="descripcion" placeholder="Escriba una descripción..."></textarea>
+
+            <button id="btnSolicitar" class="btn">📨 Enviar Solicitud</button>
         </section>
 
         <section class="card card-h2">
-            <h2>📝 Resultados</h2>
+            <h2>📄 Mis Solicitudes</h2>
             <table class="tabla">
                 <thead>
                     <tr>
+                        <th>Servicio</th>
                         <th>Descripción</th>
-                        <th>Detalle</th>
+                        <th>Estado</th>
                         <th>Fecha</th>
                     </tr>
                 </thead>
-                <tbody id="tablaReportes"></tbody>
+                <tbody id="tablaSolicitudes"></tbody>
             </table>
         </section>
 
@@ -69,9 +80,9 @@
 
     <script src="../../js/utils/http.js"></script>
     <script src="../../js/utils/auth.js"></script>
-    <script src="../../js/cliente/reportes.service.js"></script>
-    <script src="../../js/cliente/reportes.ui.js"></script>
-    <script src="../../js/cliente/reportes.controller.js"></script>
+    <script src="../../js/cliente/solicitud.service.js"></script>
+    <script src="../../js/cliente/solicitud.ui.js"></script>
+    <script src="../../js/cliente/solicitud.controller.js"></script>
 
     <script>
         menuToggle.onclick = () => sidebar.classList.toggle("sidebar-open");
